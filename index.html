@@ -1,0 +1,1881 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabina Aryal &middot; My Little Library</title>
+<meta name="description" content="The portfolio of Sabina Aryal, UI/UX designer, arranged as a little library of seven books.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="css/library.css">
+</head>
+<body>
+<main id="app"></main>
+<noscript><p style="padding: 24px; font-family: Georgia, serif">This little library needs JavaScript to open its books.</p></noscript>
+
+<template id="library-template">
+<div class="lib" style="background-color: {{wall}}" onWheel="{{onWheel}}" ref="{{setRoot}}">
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.19  0 0 0 0.45 0"></feColorMatrix></filter>
+</defs></svg>
+
+<div class="wall-wrap" aria-hidden="true">
+<div class="wall" ref="{{setWall}}" style="background-color: {{wall}}; width: {{wallW}}">
+<div class="rail"></div>
+<sc-if value="{{showLight}}" hint-placeholder-val="{{ true }}">
+<div class="beam" style="left: 9%"></div><div class="beam" style="left: 13%; width: 4em"></div>
+<div class="beam" style="left: 47%"></div><div class="beam" style="left: 51%; width: 4em"></div>
+<div class="beam" style="left: 83%"></div><div class="beam" style="left: 87%; width: 4em"></div>
+<svg class="leafshade" style="left: 18%; top: 4%" viewBox="0 0 200 200"><g fill="#5A4030"><path d="M100 10 C 60 40, 70 90, 100 110 C 130 90, 140 40, 100 10 Z"></path><path d="M40 70 C 30 110, 60 140, 95 130 C 90 100, 70 75, 40 70 Z"></path><path d="M160 80 C 170 120, 140 150, 105 140 C 110 110, 130 85, 160 80 Z"></path><path d="M98 110 L 104 200" stroke="#5A4030" stroke-width="4"></path></g></svg>
+<svg class="leafshade" style="left: 60%; top: 0%; transform: rotate(160deg)" viewBox="0 0 200 200"><g fill="#5A4030"><path d="M100 10 C 60 40, 70 90, 100 110 C 130 90, 140 40, 100 10 Z"></path><path d="M40 70 C 30 110, 60 140, 95 130 C 90 100, 70 75, 40 70 Z"></path><path d="M160 80 C 170 120, 140 150, 105 140 C 110 110, 130 85, 160 80 Z"></path></g></svg>
+</sc-if>
+</div>
+</div>
+
+<div class="scroller" ref="{{setRef}}" onScroll="{{onScroll}}" onPointerDown="{{clearPick}}" tabindex="0" role="region" aria-label="Bookshelf — scroll sideways to browse the seven books">
+<div class="track {{arriveCls}}">
+
+<div class="plank-shadow" aria-hidden="true" style="width: {{shelfW}}"></div>
+<div class="plank-top" aria-hidden="true" style="background-color: {{wood}}; width: {{shelfW}}"></div>
+<div class="plank-front" aria-hidden="true" style="background-color: {{wood}}; width: {{shelfW}}"></div>
+
+
+<!-- welcome card -->
+<div class="intro enter" style="animation-delay: 0s">
+<div class="intro-card">
+<span class="ic-frame" aria-hidden="true"></span>
+<h2 class="ic-t" style="font-size: 1.85em; line-height: 1.05; text-wrap: balance">Between the Pages, You’ll Find Me.</h2>
+<svg class="ic-orn" viewBox="0 0 120 16" aria-hidden="true" fill="none" stroke="#8C7563" stroke-width="0.9" stroke-linecap="round"><path d="M2 8 H48 M72 8 H118"></path><path d="M60 2 C 56 6, 56 10, 60 14 C 64 10, 64 6, 60 2 Z" fill="#D7A9A1" stroke="none"></path><circle cx="52.5" cy="8" r="1.2" fill="#8C7563" stroke="none"></circle><circle cx="67.5" cy="8" r="1.2" fill="#8C7563" stroke="none"></circle></svg>
+<p class="ic-p">A little bit of my work, my dreams, and everything that makes me who I am.</p>
+<p class="ic-p" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: .95em; line-height: 1.35; color: #8A4430">UI/UX Designer by profession. Artist by curiosity. Reader by choice.</p>
+
+</div>
+</div>
+
+<!-- a small stack and a pebble -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj stack enter" style="width: 9.4em; height: 5em; animation-delay: 0.10s" aria-hidden="true">
+<svg style="width: 2em; height: 1.1em; margin-bottom: -.05em" viewBox="0 0 40 22"><ellipse cx="20" cy="13" rx="17" ry="9" fill="#B9AE9C"></ellipse><ellipse cx="16" cy="10" rx="9" ry="4" fill="#CFC5B4"></ellipse></svg>
+<i style="width: 8.2em; height: 1.05em; background-color: #D9C6AE"></i>
+<i style="width: 9em; height: 1.3em; background-color: #A9B39C"></i>
+<i style="width: 8.6em; height: 1.15em; background-color: #C99A92"></i>
+</div>
+</sc-if>
+
+<!-- a ceramic vase -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj enter" style="width: 4.2em; height: 10.5em; animation-delay: 0.17s" aria-hidden="true">
+<svg viewBox="0 0 42 105"><g fill="none" stroke="#8C7458" stroke-width=".9" stroke-linecap="round"><path d="M21 62 C 20 40, 14 22, 6 6"></path><path d="M21 62 C 22 36, 26 18, 34 2"></path><path d="M21 62 C 21 42, 20 26, 22 10"></path></g><g fill="#C9B08C"><ellipse cx="6" cy="7" rx="2.2" ry="4.5" transform="rotate(-25 6 7)"></ellipse><ellipse cx="34" cy="3" rx="2" ry="4.2" transform="rotate(25 34 3)"></ellipse><ellipse cx="22" cy="10" rx="1.8" ry="4"></ellipse><ellipse cx="12" cy="20" rx="1.4" ry="3" transform="rotate(-30 12 20)"></ellipse><ellipse cx="29" cy="18" rx="1.4" ry="3" transform="rotate(30 29 18)"></ellipse></g><path d="M15 58 C 15 64, 6 70, 6 84 C 6 98, 14 104, 21 104 C 28 104, 36 98, 36 84 C 36 70, 27 64, 27 58 Z" fill="#EFE7DA"></path><path d="M28 70 C 33 76, 34 90, 30 98" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="3" stroke-linecap="round"></path><path d="M10 80 C 10 76, 12 72, 14 70" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".8"></path><rect x="14" y="56" width="14" height="3" rx="1.2" fill="#E2D7C6"></rect></svg>
+</div>
+</sc-if>
+
+<!-- BOOK 01 -->
+<button class="{{F.c0}} enter" data-book="0" onMouseEnter="{{h0}}" onMouseLeave="{{hOut}}" onClick="{{open0}}" onFocus="{{g0}}" aria-label="Open Book 01: The Person Behind the Pages" style="width: 3em; height: 14.6em; animation-delay: 0.25s">
+<span class="glow" aria-hidden="true"></span>
+<span class="foot-shadow" aria-hidden="true"></span>
+<span class="bk" aria-hidden="true" style="width: 10.4em">
+<span class="spine" style="width: 3em; background-color: #8F4D47; color: #F7EEDF"><span class="cv-tex"></span><span class="sp-round"></span><span class="sp-band"></span><span class="sp-mid"><span class="sp-t">The Person Behind the Pages</span></span><span class="sp-foot"><span class="sp-num">01</span><span class="sp-band"></span></span><span class="veil"></span></span>
+<span class="face-top" style="width: 3em; height: 10.4em; top: -10.4em"></span>
+<span class="back-cv" style="background-color: #99534B"></span>
+<span class="front cv mc-face" style="left: 3em; background-color: #A65A52; color: #F7EEDF">
+<span class="cv-tex"></span><span class="cv-hinge"></span><span class="mcw"><span class="mc"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span style="position: absolute; inset: 3.33cqh 5cqw 3.33cqh 8.12cqw; border: 0.312cqw solid #3A2E26; opacity: .3"></span>
+<span class="mc-no">No. 01</span>
+<span style="position: absolute; top: 15.8cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">The Person<br>Behind the<br>Pages</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">The hand that<br>holds the pen</span>
+</span>
+<svg style="position: absolute; left: 50%; bottom: 13.8cqh; width: 46.9cqw; height: 39.4cqw; transform: translateX(-46%)" viewBox="0 0 120 100" fill="none" stroke="#F3E4CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M60 76 C58 60 62 42 60 14"></path>
+<path d="M60 62 C51 61 44 54 42 46 C51 47 58 53 60 62 Z"></path>
+<path d="M60 50 C69 49 76 42 78 34 C69 35 62 41 60 50 Z"></path>
+<path d="M60 36 C53 35 48 29 47 22 C54 23 59 29 60 36 Z"></path>
+<path d="M60 24 C64 22 67 18 67 12 C63 14 60 18 60 24 Z"></path>
+<path d="M12 80 C30 72 48 73 60 81 C72 73 90 72 108 80"></path>
+<path d="M12 80 V88 C30 80 48 81 60 89 C72 81 90 80 108 88 V80"></path>
+<path d="M60 81 V89"></path>
+<path d="M22 79 C34 75 46 76 54 80 M66 80 C74 76 86 75 98 79" stroke-width=".6" opacity=".6"></path>
+</svg>
+<span class="mc-by">Sabina Aryal</span></span></span>
+</span>
+</span>
+</button>
+
+<!-- spines -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj spines enter" aria-hidden="true" style="animation-delay: 0.32s">
+<i style="width: 1.8em; height: 13.4em; background-color: #D8C9B2"></i>
+<i style="width: 1.5em; height: 14.2em; background-color: #8C735F"></i>
+</div>
+</sc-if>
+
+<!-- BOOK 02 -->
+<button class="{{F.c1}} enter" data-book="1" onMouseEnter="{{h1}}" onMouseLeave="{{hOut}}" onClick="{{open1}}" onFocus="{{g1}}" aria-label="Open Book 02: The Journey So Far" style="width: 2.7em; height: 13.6em; animation-delay: 0.40s">
+<span class="glow" aria-hidden="true"></span>
+<span class="foot-shadow" aria-hidden="true"></span>
+<span class="bk" aria-hidden="true" style="width: 10em">
+<span class="spine" style="width: 2.7em; background-color: #435B44; color: #F7EEDF"><span class="cv-tex"></span><span class="sp-round"></span><span class="sp-band"></span><span class="sp-mid"><span class="sp-t">The Journey So Far</span></span><span class="sp-foot"><span class="sp-num">02</span><span class="sp-band"></span></span><span class="veil"></span></span>
+<span class="face-top" style="width: 2.7em; height: 10em; top: -10em"></span>
+<span class="back-cv" style="background-color: #486249"></span>
+<span class="front cv mc-face" style="left: 2.7em; background-color: #4E6A4F; color: #F7EEDF">
+<span class="cv-tex"></span><span class="cv-hinge"></span><span class="mcw"><span class="mc mc-wide"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<svg style="position: absolute; left: -20cqw; bottom: 0; width: 140cqw; height: 78.1cqw" viewBox="0 0 320 250" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 70 C70 50 120 110 190 140 C240 162 280 200 320 250 L0 250 Z" fill="#F7EEDF" opacity=".12"></path>
+<path d="M0 130 C60 112 110 150 160 186 C190 208 210 230 230 250 L0 250 Z" fill="#F7EEDF" opacity=".17"></path>
+<path d="M28 228 C78 220 70 176 120 168 C172 160 160 112 214 104" fill="none" stroke="#F3E4CB" stroke-width="2" stroke-linecap="round" stroke-dasharray=".5 7"></path>
+<path d="M232 84 L234.5 92 L242 94 L234.5 96 L232 104 L229.5 96 L222 94 L229.5 92 Z" fill="#F3E4CB"></path>
+<circle cx="28" cy="228" r="2.6" fill="#F3E4CB"></circle>
+</svg>
+<span class="mc-no">No. 02</span>
+<span style="position: absolute; top: 19.2cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">The Journey<br>So Far</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Every step,<br>a small story</span>
+</span>
+<span class="mc-by">Sabina Aryal</span></span></span>
+</span>
+</span>
+</button>
+
+<!-- spines -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj spines enter" aria-hidden="true" style="animation-delay: 0.47s">
+<i style="width: 2.1em; height: 12.8em; background-color: #D9B7AE"></i>
+<i style="width: 1.7em; height: 14.4em; background-color: #8C735F"></i>
+</div>
+</sc-if>
+
+<!-- BOOK 03 -->
+<button class="{{F.c2}} enter" data-book="2" onMouseEnter="{{h2}}" onMouseLeave="{{hOut}}" onClick="{{open2}}" onFocus="{{g2}}" aria-label="Open Book 03: Chapters of Experience" style="width: 3.1em; height: 15.6em; animation-delay: 0.55s">
+<span class="glow" aria-hidden="true"></span>
+<span class="foot-shadow" aria-hidden="true"></span>
+<span class="bk" aria-hidden="true" style="width: 11em">
+<span class="spine" style="width: 3.1em; background-color: #4D4063; color: #F7EEDF"><span class="cv-tex"></span><span class="sp-round"></span><span class="sp-band"></span><span class="sp-mid"><span class="sp-t">Chapters of Experience</span></span><span class="sp-foot"><span class="sp-num">03</span><span class="sp-band"></span></span><span class="veil"></span></span>
+<span class="face-top" style="width: 3.1em; height: 11em; top: -11em"></span>
+<span class="back-cv" style="background-color: #53446A"></span>
+<span class="front cv mc-face" style="left: 3.1em; background-color: #5A4A73; color: #F7EEDF">
+<span class="cv-tex"></span><span class="cv-hinge"></span><span class="mcw"><span class="mc"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span class="mc-no">No. 03</span>
+<svg style="position: absolute; left: 50%; top: 25cqh; width: 59.4cqw; height: 21.9cqw; transform: translateX(-47%)" viewBox="0 0 190 70" aria-hidden="true">
+<g fill="none" stroke="#F3E4CB" stroke-width="1">
+<circle cx="25" cy="35" r="11"></circle><circle cx="60" cy="35" r="11"></circle><circle cx="95" cy="35" r="11"></circle><circle cx="130" cy="35" r="11"></circle><circle cx="165" cy="35" r="11"></circle>
+</g>
+<g fill="#F3E4CB">
+<path d="M60 24 A11 11 0 0 1 60 46 A6 11 0 0 0 60 24 Z"></path>
+<path d="M95 24 A11 11 0 0 1 95 46 Z"></path>
+<path d="M130 24 A11 11 0 0 1 130 46 A6 11 0 0 1 130 24 Z"></path>
+<circle cx="165" cy="35" r="11"></circle>
+</g>
+<g fill="#E8C982">
+<path d="M42 8 L43.2 11.8 L47 13 L43.2 14.2 L42 18 L40.8 14.2 L37 13 L40.8 11.8 Z"></path>
+<path d="M148 56 L149 59 L152 60 L149 61 L148 64 L147 61 L144 60 L147 59 Z"></path>
+<circle cx="112" cy="10" r="1.2"></circle><circle cx="78" cy="60" r="1"></circle>
+</g>
+</svg>
+<span style="position: absolute; bottom: 15.4cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">Chapters of<br>Experience</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Lessons gathered<br>along the way</span>
+</span>
+<span class="mc-by">Sabina Aryal</span></span></span>
+</span>
+</span>
+</button>
+
+<!-- spines -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj spines enter" aria-hidden="true" style="animation-delay: 0.62s">
+<i style="width: 1.6em; height: 14.6em; background-color: #6F7E66"></i>
+<i style="width: 1.9em; height: 13.2em; background-color: #E3D8C5"></i>
+</div>
+</sc-if>
+
+<!-- BOOK 04 · featured -->
+<button class="{{F.c3}} enter" data-book="3" onMouseEnter="{{h3}}" onMouseLeave="{{hOut}}" onClick="{{open3}}" onFocus="{{g3}}" aria-label="Open Book 04: The Making of Things — featured" style="width: 3.8em; height: 17.6em; animation-delay: 0.70s">
+<span class="glow" aria-hidden="true"></span>
+<span class="foot-shadow" aria-hidden="true"></span>
+<span class="bk" aria-hidden="true" style="width: 12.6em">
+<span class="spine" style="width: 3.8em; background-color: #975636; color: #F7EEDF"><span class="cv-tex"></span><span class="sp-round"></span><span class="sp-band"></span><span class="sp-mid"><span class="sp-label" style="background-color: #F6EEE1; color: #3A2E26"><span class="sp-t">The Making of Things</span></span></span><span class="sp-foot"><span class="sp-num">04</span><span class="sp-band"></span></span><span class="veil"></span></span>
+<span class="face-top" style="width: 3.8em; height: 12.6em; top: -12.6em"></span>
+<span class="back-cv" style="background-color: #A25C3A"></span>
+<span class="front cv mc-face" style="left: 3.8em; background-color: #B0643F; color: #F7EEDF">
+<span class="cv-tex"></span><span class="cv-hinge"></span><span class="mcw"><span class="mc"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span class="mc-no">No. 04</span>
+<span style="position: absolute; top: 17.5cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">The Making<br>of Things</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Ideas, shaped<br>by hand</span>
+</span>
+<svg style="position: absolute; left: 10.6cqw; bottom: 14.6cqh; width: 84.4cqw; height: 50cqw" viewBox="0 0 200 120" fill="none" stroke="#F3E4CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M8 96 C30 70 52 112 74 86 C90 66 66 56 74 76 C84 100 116 98 128 74"></path>
+<g transform="translate(128 74) rotate(-38)">
+<path d="M0 0 L12 -4.5 L12 4.5 Z" fill="#F3E4CB" stroke="none" opacity=".25"></path>
+<path d="M0 0 L12 -4.5 L12 4.5 Z"></path>
+<path d="M0 0 L4 -1.5 L4 1.5 Z" fill="#F3E4CB"></path>
+<rect x="12" y="-4.5" width="54" height="9"></rect>
+<path d="M12 0 H66" stroke-width=".5" opacity=".6"></path>
+<rect x="66" y="-4.5" width="7" height="9"></rect>
+<rect x="73" y="-4.5" width="8" height="9" rx="2.5"></rect>
+</g>
+</svg>
+<span class="mc-by">Sabina Aryal</span></span></span>
+</span>
+</span>
+</button>
+
+<!-- spines -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj spines enter" aria-hidden="true" style="animation-delay: 0.77s">
+<i style="width: 1.7em; height: 13.6em; background-color: #CDBFA8"></i>
+<i style="width: 1.5em; height: 14.4em; background-color: #8C735F"></i>
+</div>
+</sc-if>
+
+<!-- BOOK 05 -->
+<button class="{{F.c4}} enter" data-book="4" onMouseEnter="{{h4}}" onMouseLeave="{{hOut}}" onClick="{{open4}}" onFocus="{{g4}}" aria-label="Open Book 05: Things in My Toolkit" style="width: 2.8em; height: 14.2em; animation-delay: 0.85s">
+<span class="glow" aria-hidden="true"></span>
+<span class="foot-shadow" aria-hidden="true"></span>
+<span class="bk" aria-hidden="true" style="width: 10.2em">
+<span class="spine" style="width: 2.8em; background-color: #354F64; color: #F7EEDF"><span class="cv-tex"></span><span class="sp-round"></span><span class="sp-band"></span><span class="sp-mid"><span class="sp-t">Things in My Toolkit</span></span><span class="sp-foot"><span class="sp-num">05</span><span class="sp-band"></span></span><span class="veil"></span></span>
+<span class="face-top" style="width: 2.8em; height: 10.2em; top: -10.2em"></span>
+<span class="back-cv" style="background-color: #39556B"></span>
+<span class="front cv mc-face" style="left: 2.8em; background-color: #3E5C74; color: #F7EEDF">
+<span class="cv-tex"></span><span class="cv-hinge"></span><span class="mcw"><span class="mc"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span style="position: absolute; inset: 3.33cqh 5cqw 3.33cqh 8.12cqw; border: 0.312cqw solid #3A2E26; opacity: .3"></span>
+<span style="position: absolute; inset: 4.38cqh 6.56cqw 4.38cqh 9.69cqw; border: 0.312cqw solid #3A2E26; opacity: .18"></span>
+<span class="mc-no">No. 05</span>
+<span style="position: absolute; top: 16.7cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">Things in<br>My Toolkit</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Tools, habits &amp;<br>quiet skills</span>
+</span>
+<svg style="position: absolute; left: 50%; bottom: 13.8cqh; width: 40.6cqw; height: 50cqw; transform: translateX(-46%)" viewBox="0 0 120 148" fill="none" stroke="#F3E4CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M47 72 L38 20"></path>
+<path d="M38 20 C34 12 35 5 37 2 C41 6 42 13 38 20 Z" fill="#F3E4CB" opacity=".35"></path>
+<path d="M60 72 V16 M56 72 V16 H64 V72 M56 16 L60 6 L64 16"></path>
+<path d="M72 72 L86 26 M86 26 L89 18 L91 27 Z"></path>
+<path d="M80 72 C84 58 92 52 102 50 C98 60 90 66 80 72 Z"></path>
+<path d="M36 72 H84 V130 C84 138 80 142 74 142 H46 C40 142 36 138 36 130 Z"></path>
+<path d="M33 72 H87" stroke-width="1.4"></path>
+<path d="M44 92 H76" stroke-width=".6" opacity=".5"></path>
+</svg>
+<span class="mc-by">Sabina Aryal</span></span></span>
+</span>
+</span>
+</button>
+
+<!-- spines -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj spines enter" aria-hidden="true" style="animation-delay: 0.92s">
+<i style="width: 2em; height: 12.6em; background-color: #B5654A"></i>
+<i style="width: 1.6em; height: 13.8em; background-color: #E6DCCB"></i>
+</div>
+</sc-if>
+
+<!-- BOOK 06 · sketchbook -->
+<button class="{{F.c5}} enter" data-book="5" onMouseEnter="{{h5}}" onMouseLeave="{{hOut}}" onClick="{{open5}}" onFocus="{{g5}}" aria-label="Open Book 06: Between the Lines — a sketchbook" style="width: 3.2em; height: 14.4em; animation-delay: 1.00s">
+<span class="glow" aria-hidden="true"></span>
+<span class="foot-shadow" aria-hidden="true"></span>
+<span class="bk" aria-hidden="true" style="width: 11em">
+<span class="spine" style="width: 3.2em; background-color: #84642D; color: #F7EEDF; border-radius: .45em .45em .2em .2em"><span class="cv-tex"></span><span class="sp-round"></span><span class="sp-band"></span><span class="sp-mid"><span class="sp-label" style="background-color: #C9AF8A; color: #3A2E26"><span class="sp-t">Between the Lines</span></span></span><span class="sp-foot"><span class="sp-num">06</span><span class="sp-band"></span></span><span class="veil"></span></span>
+<span class="face-top" style="width: 3.2em; height: 11em; top: -11em; background: repeating-linear-gradient(90deg,#FBF8F1 0 2px,#E6DCCB 2px 3px)"></span>
+<span class="back-cv" style="background-color: #8E6B30"></span>
+<span class="front cv mc-face" style="left: 3.2em; background-color: #9A7434; color: #F7EEDF; border-radius: .2em .65em .65em .2em">
+<span class="cv-tex"></span><span class="cv-hinge"></span><span class="mcw"><span class="mc"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<svg style="position: absolute; left: 8.12cqw; right: 5cqw; top: 31.2cqh; width: 86.9cqw; height: 62.5cqw" viewBox="0 0 278 200" aria-hidden="true">
+<g stroke="#F7EEDF" stroke-width=".8" opacity=".35"><path d="M18 10 H260"></path><path d="M18 46 H260"></path><path d="M18 154 H260"></path><path d="M18 190 H260"></path></g>
+</svg>
+<span class="mc-no">No. 06</span>
+<span style="position: absolute; top: 43.3cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 4.38cqw; align-items: center">
+<span class="mc-ttl">Between<br>the Lines</span>
+</span>
+<span style="position: absolute; top: 73.3cqh; left: 8.12cqw; right: 5cqw; margin: 0; text-align: center; font-family: 'Caveat', cursive; font-size: 6.88cqw; color: #F7EEDF">a sketchbook, kept loosely</span>
+<svg style="position: absolute; right: 8.12cqw; top: 11.2cqh; width: 37.5cqw; height: 30cqw" viewBox="0 0 150 120" fill="none" stroke="#F3E4CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14 112 C46 84 96 46 144 8"></path>
+<path d="M144 8 C116 8 80 30 56 72 C86 66 120 44 144 8 Z"></path>
+<path d="M144 8 C140 34 120 62 76 80"></path>
+<path d="M118 28 L100 30 M106 40 L86 46 M94 52 L74 60 M126 36 L118 52 M114 50 L104 66" stroke-width=".6" opacity=".7"></path>
+</svg>
+<span class="mc-by">Sabina Aryal</span></span></span>
+</span>
+</span>
+</button>
+
+<!-- spines -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj spines enter" aria-hidden="true" style="animation-delay: 1.07s">
+<i style="width: 1.8em; height: 13.2em; background-color: #9DAA8F"></i>
+<i style="width: 2em; height: 12.9em; background-color: #D9B7AE"></i>
+</div>
+</sc-if>
+
+<!-- BOOK 07 -->
+<button class="{{F.c6}} enter" data-book="6" onMouseEnter="{{h6}}" onMouseLeave="{{hOut}}" onClick="{{open6}}" onFocus="{{g6}}" aria-label="Open Book 07: The Next Chapter" style="width: 2.9em; height: 15em; animation-delay: 1.15s">
+<span class="glow" aria-hidden="true"></span>
+<span class="foot-shadow" aria-hidden="true"></span>
+<span class="bk" aria-hidden="true" style="width: 10.4em">
+<span class="spine" style="width: 2.9em; background-color: #285B58; color: #F7EEDF"><span class="cv-tex"></span><span class="sp-round"></span><span class="sp-band"></span><span class="sp-mid"><span class="sp-t">The Next Chapter</span></span><span class="sp-foot"><span class="sp-num">07</span><span class="sp-band"></span></span><span class="veil"></span></span>
+<span class="face-top" style="width: 2.9em; height: 10.4em; top: -10.4em"></span>
+<span class="back-cv" style="background-color: #2B625E"></span>
+<span class="front cv mc-face" style="left: 2.9em; background-color: #2F6A66; color: #F7EEDF">
+<span class="cv-tex"></span><span class="cv-hinge"></span><span class="mcw"><span class="mc"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span class="mc-no">No. 07</span>
+<svg style="position: absolute; left: 50%; top: 21.7cqh; width: 53.1cqw; height: 31.2cqw; transform: translateX(-47%)" viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M64 84 A36 36 0 0 1 136 84" stroke="#E8C982" stroke-width="1.1"></path>
+<g stroke="#E8C982" stroke-width=".9"><path d="M100 36 V28"></path><path d="M70 47 L64 41"></path><path d="M130 47 L136 41"></path><path d="M54 70 L46 67"></path><path d="M146 70 L154 67"></path></g>
+<path d="M30 84 H170" stroke="#F3E4CB" stroke-width="1.1"></path>
+<path d="M100 84 C100 72 100 64 100 54" stroke="#F3E4CB" stroke-width="1.2"></path>
+<path d="M100 66 C91 66 85 60 83 51 C92 51 98 57 100 66 Z" stroke="#F3E4CB" stroke-width="1.1" fill="#9CC7BE" fill-opacity=".6"></path>
+<path d="M100 60 C109 60 115 54 117 45 C108 45 102 51 100 60 Z" stroke="#F3E4CB" stroke-width="1.1" fill="#9CC7BE" fill-opacity=".6"></path>
+<path d="M60 92 H140 M82 100 H118" stroke="#F3E4CB" stroke-width=".6" opacity=".45"></path>
+</svg>
+<span style="position: absolute; bottom: 17.1cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">The Next<br>Chapter</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Still being<br>written</span>
+</span>
+<span class="mc-by">Sabina Aryal</span></span></span>
+</span>
+</span>
+</button>
+
+<!-- a terracotta pot -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj enter" style="width: 6.4em; height: 9.6em; animation-delay: 1.23s" aria-hidden="true">
+<svg viewBox="0 0 64 96"><g fill="#7F9273" stroke="#5E6E54" stroke-width=".5"><path d="M32 52 C 26 40, 14 36, 6 38 C 10 46, 20 52, 32 52 Z"></path><path d="M32 52 C 36 38, 48 30, 58 32 C 54 42, 44 50, 32 52 Z"></path><path d="M32 52 C 28 36, 30 22, 38 12 C 42 24, 40 40, 32 52 Z"></path><path d="M32 52 C 24 44, 20 30, 22 20 C 30 26, 34 40, 32 52 Z"></path></g><path d="M14 54 H50 L46 94 H18 Z" fill="#B5654A"></path><path d="M12 50 H52 V58 H12 Z" fill="#C4775B"></path><path d="M40 58 L 37 94" stroke="rgba(0,0,0,.12)" stroke-width="6"></path><path d="M18 60 L 20 90" stroke="rgba(255,255,255,.15)" stroke-width="2" stroke-linecap="round"></path><g fill="none" stroke="#6E7F63" stroke-width="1" stroke-linecap="round"><path d="M14 56 C 6 66, 10 80, 4 96"></path></g><g fill="#7F9273"><ellipse cx="9" cy="66" rx="3" ry="1.8" transform="rotate(-40 9 66)"></ellipse><ellipse cx="8" cy="78" rx="3" ry="1.8" transform="rotate(30 8 78)"></ellipse><ellipse cx="5" cy="90" rx="2.6" ry="1.6" transform="rotate(-30 5 90)"></ellipse></g></svg>
+</div>
+</sc-if>
+
+<!-- a cup of pencils -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj enter" style="width: 4.4em; height: 9em; animation-delay: 1.30s" aria-hidden="true">
+<svg viewBox="0 0 44 90"><g stroke-linecap="round"><path d="M16 50 L 10 6" stroke="#D48C74" stroke-width="3.2"></path><path d="M10 6 L 9.4 1" stroke="#3A2E26" stroke-width="1.4"></path><path d="M22 50 L 24 2" stroke="#A9B79F" stroke-width="3.2"></path><path d="M24 2 L 24.2 -2" stroke="#3A2E26" stroke-width="1.4"></path><path d="M28 50 L 36 12" stroke="#E2C48C" stroke-width="3.2"></path><path d="M36 12 L 37 8" stroke="#3A2E26" stroke-width="1.4"></path><path d="M19 50 L 17 16" stroke="#6B5040" stroke-width="2"></path></g><path d="M6 46 H38 L35 88 C 35 89, 34 90, 33 90 H11 C 10 90, 9 89, 9 88 Z" fill="#E9DDCB"></path><path d="M6 46 H38 L37.6 51 H6.4 Z" fill="#DCCDB6"></path><path d="M30 52 L 28 88" stroke="rgba(0,0,0,.08)" stroke-width="5"></path><path d="M9 62 C 18 66, 28 58, 36 62" fill="none" stroke="#9DAA8F" stroke-width="1.2"></path></svg>
+</div>
+</sc-if>
+
+<!-- a closing stack and bookend -->
+<sc-if value="{{showObjects}}" hint-placeholder-val="{{ true }}">
+<div class="obj stack enter" style="width: 8.6em; height: 4.4em; animation-delay: 1.38s" aria-hidden="true">
+<i style="width: 7.4em; height: 1.2em; background-color: #8C735F"></i>
+<i style="width: 8.4em; height: 1.4em; background-color: #E3D8C5"></i>
+<i style="width: 7.9em; height: 1.1em; background-color: #9DAA8F"></i>
+</div>
+</sc-if>
+
+</div>
+</div>
+
+<div class="light" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+<p class="mark" style="display: none"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true" fill="none" stroke="#3A2E26" stroke-width="1.2" stroke-linejoin="round"><rect x="2" y="4" width="4.5" height="16" rx=".6"></rect><rect x="7.5" y="2" width="4" height="18" rx=".6" fill="#D7A9A1"></rect><rect x="12.5" y="6" width="4" height="14" rx=".6"></rect><path d="M18 20 L 20.6 5.5 L 24.4 6.2 L 21.8 20.7 Z" fill="#A9B79F"></path><path d="M1 20.6 H25"></path></svg>My Little Library</p>
+<p class="who" style="font-size: 14.5px">Sabina aryal · <span>ui/ux designer</span></p>
+<button class="open-link see-work" onClick="{{navWork}}" style="padding-right: 20px; padding-left: 20px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; font-weight: 500; font-style: normal; text-transform: capitalize; border-style: solid; border-width: 1px; border-color: #f3e8d6">See my work<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F7F0E4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" style="stroke: #8a4430"></path></svg></button>
+</header>
+
+<div class="label">
+<div class="label-in">
+<sc-if value="{{F.s0}}" hint-placeholder-val="{{ true }}">
+<div class="plaque" style="gap: 12px"><p class="pl-k">Book 01 of 07</p><h1 class="pl-t" style="font-size: 32px">The Person Behind the Pages</h1><p class="pl-d" style="font-size: 16px; font-family: 'Cormorant Garamond',Georgia,serif">An introduction: personality, background, interests and a personal story.</p><button class="open-link" onClick="{{open0}}" style="padding-right: 20px; padding-left: 20px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; font-weight: 500; font-style: normal; text-transform: capitalize; border-style: solid; border-width: 1px; border-color: #f3e8d6">Open this book<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F7F0E4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" style="stroke: #8a4430"></path></svg></button></div>
+</sc-if>
+<sc-if value="{{F.s1}}" hint-placeholder-val="{{ false }}">
+<div class="plaque" style="gap: 12px"><p class="pl-k">Book 02 of 07</p><h1 class="pl-t" style="font-size: 32px">The Journey So Far</h1><p class="pl-d" style="font-size: 16px; font-family: 'Cormorant Garamond',Georgia,serif">Education, finding UI/UX, the learning journey and the milestones along the way.</p><button class="open-link" onClick="{{open1}}" style="padding-right: 20px; padding-left: 20px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; font-weight: 500; font-style: normal; text-transform: capitalize; border-style: solid; border-width: 1px; border-color: #f3e8d6">Open this book<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F7F0E4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" style="stroke: #8a4430"></path></svg></button></div>
+</sc-if>
+<sc-if value="{{F.s2}}" hint-placeholder-val="{{ false }}">
+<div class="plaque" style="gap: 12px"><p class="pl-k">Book 03 of 07</p><h1 class="pl-t" style="font-size: 32px">Chapters of Experience</h1><p class="pl-d" style="font-size: 16px; font-family: 'Cormorant Garamond',Georgia,serif">Professional experience — roles, responsibilities and contributions.</p><button class="open-link" onClick="{{open2}}" style="padding-right: 20px; padding-left: 20px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; font-weight: 500; font-style: normal; text-transform: capitalize; border-style: solid; border-width: 1px; border-color: #f3e8d6">Open this book<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F7F0E4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" style="stroke: #8a4430"></path></svg></button></div>
+</sc-if>
+<sc-if value="{{F.s3}}" hint-placeholder-val="{{ false }}">
+<div class="plaque" style="gap: 12px"><p class="pl-k">Book 04 of 07 <b>· Featured</b></p><h1 class="pl-t" style="font-size: 32px">The Making of Things</h1><p class="pl-d" style="font-size: 16px; font-family: 'Cormorant Garamond',Georgia,serif">An assortment of interfaces, websites, and ideas brought to life.</p><button class="open-link" onClick="{{open3}}" style="padding-right: 20px; padding-left: 20px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; font-weight: 500; font-style: normal; text-transform: capitalize; border-style: solid; border-width: 1px; border-color: #f3e8d6">Open this book<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F7F0E4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" style="stroke: #8a4430"></path></svg></button></div>
+</sc-if>
+<sc-if value="{{F.s4}}" hint-placeholder-val="{{ false }}">
+<div class="plaque" style="gap: 12px"><p class="pl-k">Book 05 of 07</p><h1 class="pl-t" style="font-size: 32px">Things in My Toolkit</h1><p class="pl-d" style="font-size: 16px; font-family: 'Cormorant Garamond',Georgia,serif">The tools I use, the skills I build, and the things I’m still learning.</p><button class="open-link" onClick="{{open4}}" style="padding-right: 20px; padding-left: 20px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; font-weight: 500; font-style: normal; text-transform: capitalize; border-style: solid; border-width: 1px; border-color: #f3e8d6">Open this book<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F7F0E4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" style="stroke: #8a4430"></path></svg></button></div>
+</sc-if>
+<sc-if value="{{F.s5}}" hint-placeholder-val="{{ false }}">
+<div class="plaque" style="gap: 12px"><p class="pl-k">Book 06 of 07</p><h1 class="pl-t" style="font-size: 32px">Between the Lines</h1><p class="pl-d" style="font-size: 16px; font-family: 'Cormorant Garamond',Georgia,serif">Not everything I create needs a purpose. Sometimes, creating is enough.</p><button class="open-link" onClick="{{open5}}" style="padding-right: 20px; padding-left: 20px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; font-weight: 500; font-style: normal; text-transform: capitalize; border-style: solid; border-width: 1px; border-color: #f3e8d6">Open this book<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F7F0E4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" style="stroke: #8a4430"></path></svg></button></div>
+</sc-if>
+<sc-if value="{{F.s6}}" hint-placeholder-val="{{ false }}">
+<div class="plaque" style="gap: 12px"><p class="pl-k">Book 07 of 07</p><h1 class="pl-t" style="font-size: 32px">The Next Chapter</h1><p class="pl-d" style="font-size: 16px; font-family: 'Cormorant Garamond',Georgia,serif">The story doesn’t end here.</p><button class="open-link" onClick="{{open6}}" style="padding-right: 20px; padding-left: 20px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; font-weight: 500; font-style: normal; text-transform: capitalize; border-style: solid; border-width: 1px; border-color: #f3e8d6">Open this book<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F7F0E4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19" style="stroke: #8a4430"></path></svg></button></div>
+</sc-if>
+<nav class="nav" aria-label="Browse the shelf">
+<div class="nav-row">
+<button class="arrow" onClick="{{prev}}" disabled="{{atFirst}}" aria-label="Previous book"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF6EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"></path></svg></button>
+<button class="{{F.i0}}" onClick="{{g0}}" aria-label="Book 01">01<i></i></button>
+<button class="{{F.i1}}" onClick="{{g1}}" aria-label="Book 02">02<i></i></button>
+<button class="{{F.i2}}" onClick="{{g2}}" aria-label="Book 03">03<i></i></button>
+<button class="{{F.i3}}" onClick="{{g3}}" aria-label="Book 04">04<i></i></button>
+<button class="{{F.i4}}" onClick="{{g4}}" aria-label="Book 05">05<i></i></button>
+<button class="{{F.i5}}" onClick="{{g5}}" aria-label="Book 06">06<i></i></button>
+<button class="{{F.i6}}" onClick="{{g6}}" aria-label="Book 07">07<i></i></button>
+<button class="arrow" onClick="{{next}}" disabled="{{atLast}}" aria-label="Next book"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF6EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"></path></svg></button>
+</div>
+<sc-if value="{{showHint}}" hint-placeholder-val="{{ true }}">
+<p class="hint"><svg width="36" height="16" viewBox="0 0 36 16" aria-hidden="true" fill="none" stroke="#4F4841" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 C 10 4, 22 14, 32 7"></path><path d="M27 4.5 L 32.5 6.8 L 29.5 12"></path></svg><span class="mouse">scroll along the shelf · hover a spine to see its cover</span><span class="touch">swipe along the shelf · tap a spine to see its cover</span></p>
+</sc-if>
+</nav>
+</div>
+</div>
+<sc-if value="{{reading}}" hint-placeholder-val="{{ false }}">
+<div class="rb-root {{R.rootCls}}" role="dialog" aria-modal="true" aria-label="Book 01: The Person Behind the Pages">
+<svg class="rb-defs" aria-hidden="true" focusable="false"><defs>
+<filter id="rb-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.19  0 0 0 0.5 0"></feColorMatrix></filter>
+<pattern id="rb-sprigs" width="58" height="58" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)"><path d="M8 44 C 13 34, 18 28, 28 23" fill="none" stroke="#B4867D" stroke-width="1" stroke-linecap="round"></path><path d="M14 35 C 9 33, 8 29, 10 26 C 14 28, 15 31, 14 35 Z" fill="#CFA49A"></path><path d="M20 29 C 21 24, 25 22, 28 23 C 27 27, 24 29, 20 29 Z" fill="#9DAD93"></path><path d="M24 25 C 21 21, 22 17, 25 16 C 27 19, 26 22, 24 25 Z" fill="#CFA49A"></path><circle cx="44" cy="12" r="1.3" fill="#B4867D"></circle><circle cx="47" cy="45" r="1" fill="#9DAD93"></circle></pattern>
+</defs></svg>
+<div class="rb-bg-grain" aria-hidden="true"></div>
+
+<header class="rb-top">
+<button class="rb-backlink" onClick="{{R.close}}" style="padding: 12px 20px; font-size: 16px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8A4430" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"></path></svg>Back to the library</button>
+
+<sc-if value="{{R.bk1}}" hint-placeholder-val="{{ true }}"><p class="rb-where"><span>Book 01 of 07</span>The Person Behind the Pages</p></sc-if><sc-if value="{{R.bk2}}" hint-placeholder-val="{{ false }}"><p class="rb-where"><span>Book 02 of 07</span>The Journey So Far</p></sc-if><sc-if value="{{R.bk3}}" hint-placeholder-val="{{ false }}"><p class="rb-where"><span>Book 03 of 07</span>Chapters of Experience</p></sc-if><sc-if value="{{R.bk4}}" hint-placeholder-val="{{ false }}"><p class="rb-where"><span>Book 04 of 07</span>The Making of Things</p></sc-if><sc-if value="{{R.bk5}}" hint-placeholder-val="{{ false }}"><p class="rb-where"><span>Book 05 of 07</span>Things in My Toolkit</p></sc-if><sc-if value="{{R.bk6}}" hint-placeholder-val="{{ false }}"><p class="rb-where"><span>Book 06 of 07</span>Between the Lines</p></sc-if><sc-if value="{{R.bk7}}" hint-placeholder-val="{{ false }}"><p class="rb-where"><span>Book 07 of 07</span>The Next Chapter</p></sc-if>
+</header>
+
+<div class="rb-stage" aria-label="{{R.title}}">
+<div class="rb-persp">
+<sc-if value="{{R.bk1}}" hint-placeholder-val="{{ true }}">
+<div class="rb-wrap {{R.wrapCls}}">
+<div class="rb-d3 rb-back3d" style="background-color: #99534B"></div>
+<div class="rb-d3 rb-spine3d" style="background-color: #8F4D47; color: #F7EEDF"><span>The Person Behind the Pages</span></div>
+<div class="rb-d3 rb-foot3d" style="background-color: #8F4D47"><i></i></div>
+
+<div class="rb-book">
+<div class="rb-shadowR"></div>
+<div class="rb-shadowL" style="opacity: {{R.shL.o}}; transition: {{R.shL.t}}"></div>
+<div class="rb-board rb-cloth" style="background-color: #A65A52">
+<div class="rb-endpaper rb-ep-r"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-r"></div></div>
+</div>
+<div class="rb-edgeR" style="width: {{R.eR.w}}"></div>
+<div class="rb-edgeL" style="width: {{R.eL.w}}; opacity: {{R.eL.o}}; transition: {{R.eL.t}}"></div>
+
+<!-- LEAF 0 · cover / title endpaper -->
+<div class="rb-leaf rb-cover {{R.L.c0}}" style="z-index: {{R.L.z0}}; transition: {{R.L.t0}}">
+<div class="rb-face rb-front rb-cloth {{R.V.f0}}" style="background-color: #A65A52; color: #F7EEDF">
+<div class="rb-grain"></div><div class="rb-cv-tex"></div><div class="rb-cv-hinge"></div><span class="mcw"><span class="mc mc-rb"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span style="position: absolute; inset: 3.33cqh 5cqw 3.33cqh 8.12cqw; border: 0.312cqw solid #3A2E26; opacity: .3"></span>
+<span class="mc-no">No. 01</span>
+<span style="position: absolute; top: 15.8cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">The Person<br>Behind the<br>Pages</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">The hand that<br>holds the pen</span>
+</span>
+<svg style="position: absolute; left: 50%; bottom: 13.8cqh; width: 46.9cqw; height: 39.4cqw; transform: translateX(-46%)" viewBox="0 0 120 100" fill="none" stroke="#F3E4CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M60 76 C58 60 62 42 60 14"></path>
+<path d="M60 62 C51 61 44 54 42 46 C51 47 58 53 60 62 Z"></path>
+<path d="M60 50 C69 49 76 42 78 34 C69 35 62 41 60 50 Z"></path>
+<path d="M60 36 C53 35 48 29 47 22 C54 23 59 29 60 36 Z"></path>
+<path d="M60 24 C64 22 67 18 67 12 C63 14 60 18 60 24 Z"></path>
+<path d="M12 80 C30 72 48 73 60 81 C72 73 90 72 108 80"></path>
+<path d="M12 80 V88 C30 80 48 81 60 89 C72 81 90 80 108 88 V80"></path>
+<path d="M60 81 V89"></path>
+<path d="M22 79 C34 75 46 76 54 80 M66 80 C74 76 86 75 98 79" stroke-width=".6" opacity=".6"></path>
+</svg>
+<span class="mc-by">Sabina Aryal</span></span></span>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+<div class="rb-face rb-back rb-cloth {{R.V.b0}}" style="background-color: #A65A52">
+<div class="rb-endpaper rb-ep-l"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-l"></div></div>
+<div class="rb-pg rb-rise" style="align-items: center; justify-content: center; gap: 1.2em">
+<div class="rb-polaroid" style="width: 9.4em; transform: rotate(-3deg)">
+<span class="rb-tape rb-pink" style="top: -.55em; left: 50%; margin-left: -2.2em; transform: rotate(4deg)"></span>
+<img src="assets/images/11d457bb895a3f1a98874ce596152db6.jpg" alt="Portrait of the author, smiling, seated on stone steps in a traditional red and blue outfit among marigolds" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; box-shadow: inset 0 0 0 1px rgba(60,40,20,.12)">
+<p class="rb-cap">that’s me!</p>
+</div>
+<div class="rb-scrap rb-kraft" style="width: 14em; transform: rotate(1.5deg); text-align: center; padding: 1.1em 1.2em 1.2em">
+<span class="rb-tape rb-sage" style="top: -.5em; left: -.9em; transform: rotate(-28deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 01 of 07</p>
+<p style="margin: .3em 0 .35em; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.45em; line-height: 1.05">The Person Behind the Pages</p>
+<p class="rb-hand" style="margin: 0; font-size: 1em; line-height: 1.1; color: #4A2A1E">The person behind the pixels, ideas, and little details.</p>
+</div>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+</div>
+
+<!-- LEAF 1 · opening page / opening page continued -->
+<div class="rb-leaf rb-paper {{R.L.c1}}" style="z-index: {{R.L.z1}}; transition: {{R.L.t1}}">
+<div class="rb-face rb-front {{R.V.f1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise">
+<div class="rb-head"><p class="rb-kicker">Opening page</p><h2 class="rb-h2">A Little About Me</h2></div>
+<p class="rb-hello">Hello!</p>
+<p class="rb-body">I’m a UI/UX Designer with a background in Computer Science and a growing interest in creating meaningful digital experiences.</p>
+<p class="rb-body">I enjoy the space where creativity meets logic — understanding how things work, exploring how they could work better, and turning ideas into interfaces that feel intuitive and engaging.</p>
+<div class="rb-sticky"><span class="rb-tape rb-kraft" style="top: -.55em; left: 50%; margin-left: -2.2em; transform: rotate(-3deg); width: 3.6em"></span><p>where creativity meets logic</p></div>
+<p class="rb-folio">1</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise">
+<p class="rb-kicker">Opening page, continued</p>
+<p class="rb-body">Beyond design, I’m someone who enjoys reading, drawing, painting, and finding inspiration in the little things. I appreciate quiet moments, creative experiments, and opportunities to learn something new.</p>
+<div class="rb-scrap rb-lined rb-torn rb-quote-note">
+<span class="rb-tape rb-pink" style="top: -.5em; right: 1.2em; transform: rotate(6deg)"></span>
+<p>I believe that good design is not just about how something looks, but also about how thoughtfully it works.</p>
+</div>
+<p class="rb-body">Welcome to my little library. Here’s a glimpse into the things that make me who I am.</p>
+<p class="rb-sign">— Sabina Aryal</p>
+<p class="rb-folio">2</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+</div>
+
+<!-- LEAF 2 · chapter 01 / chapter 02 -->
+<div class="rb-leaf rb-paper {{R.L.c2}}" style="z-index: {{R.L.z2}}; transition: {{R.L.t2}}">
+<div class="rb-face rb-front {{R.V.f2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: .8em">
+<div class="rb-head" style="padding-top: .2em"><p class="rb-kicker">Chapter 01</p><h2 class="rb-h2">The Basics</h2><p class="rb-sub">a little introduction</p></div>
+<div class="rb-polaroid" style="width: 6.2em; flex: none; transform: rotate(4deg); margin-right: .2em">
+<span class="rb-tape rb-sage" style="top: -.5em; left: 50%; margin-left: -1.6em; width: 3.2em; transform: rotate(-5deg)"></span>
+<img src="assets/images/082fbcf7b69f84a82844d7d3e06a1134.jpg" alt="Sabina in a knitted beanie and pink scarf, smiling in morning sunlight" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%">
+<p class="rb-cap" style="font-size: .75em">hello, it’s me!</p>
+</div>
+</div>
+<div class="rb-catalog">
+<div class="rb-cat-head"><b>Library card · No. 01</b><i>about the author</i></div>
+<dl style="margin: 0">
+<div class="rb-cat-row"><dt>Name</dt><dd>Sabina Aryal</dd></div>
+<div class="rb-cat-row"><dt>Based in</dt><dd>Kathmandu, Nepal</dd></div>
+<div class="rb-cat-row"><dt>Role</dt><dd>UI/UX Designer</dd></div>
+<div class="rb-cat-row"><dt>Experience</dt><dd>3 years in UI/UX Design</dd></div>
+<div class="rb-cat-row"><dt>Education</dt><dd>Masters in Information Technology (ongoing)</dd></div>
+<div class="rb-cat-row" style="border-bottom: 0"><dt>Creative interests</dt><dd>reading, digital illustration, drawing, and painting</dd></div>
+</dl>
+<svg class="rb-stamp" style="right: -.6em; bottom: -1.2em" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rb-pmring" d="M50 50 m-33 0 a33 33 0 1 1 66 0 a33 33 0 1 1 -66 0"></path></defs><circle cx="50" cy="50" r="45" fill="none" stroke="#8A4430" stroke-width="2.2"></circle><circle cx="50" cy="50" r="24" fill="none" stroke="#8A4430" stroke-width="1.2"></circle><text font-size="10" letter-spacing="2.4" fill="#8A4430" font-family="Instrument Sans, sans-serif" font-weight="600"><textPath href="#rb-pmring">KATHMANDU · NEPAL · KATHMANDU ·</textPath></text><text x="50" y="47" text-anchor="middle" font-size="9" fill="#8A4430" font-family="Instrument Sans, sans-serif" font-weight="600" letter-spacing="1">BOOK</text><text x="50" y="60" text-anchor="middle" font-size="13" fill="#8A4430" font-family="Cormorant Garamond, serif" font-weight="700">01</text></svg>
+</div>
+<p class="rb-folio">3</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .95em">
+<div class="rb-head"><p class="rb-kicker">Chapter 02</p><h2 class="rb-h2">Beyond the Design Screen</h2></div>
+<div class="rb-scrap rb-lined" style="transform: rotate(-1deg); margin-right: .6em">
+<span class="rb-tape rb-pink" style="top: -.5em; left: 1em; transform: rotate(-6deg)"></span>
+<p class="rb-scrap-t"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8A4430" stroke-width="1.4" stroke-linejoin="round"><path d="M3 5 C 6 4, 9 4, 12 6 C 15 4, 18 4, 21 5 V19 C 18 18, 15 18, 12 20 C 9 18, 6 18, 3 19 Z"></path><path d="M12 6 V20"></path></svg>A reader at heart</p>
+<p class="rb-body">I enjoy reading, particularly mysteries and stories that keep me guessing. There’s something special about getting lost in a story and discovering how everything connects.</p>
+</div>
+<div class="rb-scrap rb-kraft" style="transform: rotate(1.2deg); margin-left: .8em">
+<span class="rb-tape rb-sage" style="top: -.5em; right: 1.2em; transform: rotate(5deg)"></span>
+<p class="rb-scrap-t"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3A2E26" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 L20 10 L10 20 C 8 22, 4 22, 3 21 C 2 20, 2 16, 4 14 Z"></path><path d="M12 6 L18 12"></path></svg>An occasional artist</p>
+<p class="rb-body" style="color: #2E241E">Drawing and painting give me a different kind of creative outlet. I enjoy experimenting with colors, textures, and illustrations without necessarily having a final goal in mind.</p>
+</div>
+<p class="rb-folio">4</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+</div>
+
+<!-- LEAF 3 · chapter 02 continued / chapter 03 -->
+<div class="rb-leaf rb-paper {{R.L.c3}}" style="z-index: {{R.L.z3}}; transition: {{R.L.t3}}">
+<div class="rb-face rb-front {{R.V.f3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .95em">
+<p class="rb-kicker">Chapter 02, continued</p>
+<div class="rb-scrap rb-cream" style="transform: rotate(1deg); margin-right: .5em; margin-top: .4em">
+<svg class="rb-clip" style="top: -1.1em; left: 1.4em" viewBox="0 0 12 30" aria-hidden="true" fill="none" stroke="#9C8A74" stroke-width="1.4" stroke-linecap="round"><path d="M3 10 V24 C 3 27, 9 27, 9 24 V6 C 9 2, 4 2, 4 6 V22"></path></svg>
+<p class="rb-scrap-t"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8A4430" stroke-width="1.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16 L21 21"></path></svg>A curious mind</p>
+<p class="rb-body">I like exploring new tools, learning new approaches, and understanding how things work. Recently, I’ve also been exploring how AI can become part of a more creative and efficient design workflow.</p>
+</div>
+<div class="rb-scrap rb-lined rb-torn" style="transform: rotate(-1.2deg); margin-left: .7em">
+<span class="rb-tape rb-kraft" style="top: -.5em; left: 45%; transform: rotate(-4deg)"></span>
+<p class="rb-scrap-t"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#5E6E54" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 C 12 14, 7 11, 4 10 C 5 15, 8 18, 12 21 Z"></path><path d="M12 21 C 12 13, 16 8, 20 7 C 20 13, 17 18, 12 21 Z"></path></svg>A lover of quiet moments</p>
+<p class="rb-body">I appreciate peaceful surroundings, little everyday experiences, and having the space to think, observe, and create.</p>
+</div>
+<p class="rb-folio">5</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .55em">
+<div class="rb-head"><p class="rb-kicker">Chapter 03</p><h2 class="rb-h2">Things I Believe In</h2></div>
+<div class="rb-scrap rb-lined" style="transform: rotate(-.8deg); padding: .8em 1.1em .5em; margin: .2em .3em 0">
+<span class="rb-tape rb-pink" style="top: -.55em; left: 50%; margin-left: -2.2em; transform: rotate(2deg)"></span>
+<ol class="rb-beliefs rb-beliefs-tight">
+<li><b>01</b><span>Good design should solve problems, not just decorate screens.</span></li>
+<li><b>02</b><span>The smallest details can influence the overall experience.</span></li>
+<li><b>03</b><span>Curiosity makes room for better ideas.</span></li>
+<li><b>04</b><span>There’s always another way to approach a problem.</span></li>
+<li><b>05</b><span>Learning is a continuous process.</span></li>
+</ol>
+</div>
+<svg style="width: 3em; height: 3em; align-self: flex-end; margin-top: -1.3em; transform: rotate(-12deg)" viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#5E6E54" stroke-width="1.1" stroke-linecap="round"><path d="M14 54 C 22 40, 30 28, 46 10"></path><path d="M22 42 C 14 40, 10 34, 12 28 C 18 30, 22 35, 22 42 Z" fill="#B7C2AB"></path><path d="M28 33 C 30 25, 36 22, 42 24 C 39 30, 34 33, 28 33 Z" fill="#B7C2AB"></path><path d="M34 25 C 30 19, 32 13, 37 11 C 39 16, 38 21, 34 25 Z" fill="#E4BBB2"></path></svg>
+<p class="rb-folio" style="margin-top: auto">6</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+</div>
+
+<!-- LEAF 4 · chapter 04 / end -->
+<div class="rb-leaf rb-paper {{R.L.c4}}" style="z-index: {{R.L.z4}}; transition: {{R.L.t4}}">
+<div class="rb-face rb-front {{R.V.f4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .9em">
+<div class="rb-head"><p class="rb-kicker">Chapter 04</p><h2 class="rb-h2">A Little Collection of Things I Love</h2><p class="rb-sub">a visual collection</p></div>
+<div class="rb-board-grid">
+<div class="rb-polaroid" style="transform: rotate(-2.5deg)">
+<span class="rb-tape rb-pink" style="top: -.5em; left: 30%; width: 3.4em; transform: rotate(-6deg)"></span>
+<img src="assets/images/4a3ec891e0a98ff5bb1567fe6315f716.jpg" alt="A copy of The Silent Patient by Alex Michaelides on a wooden desk" style="display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 40%">
+<p class="rb-cap">books I’ve loved</p>
+</div>
+<div class="rb-polaroid" style="transform: rotate(2deg); margin-top: .6em">
+<span class="rb-tape rb-sage" style="top: -.5em; right: 18%; width: 3.4em; transform: rotate(5deg)"></span>
+<img src="assets/images/218ba78491e68fff8366710be881cf8f.jpg" alt="Sabina’s digital illustration: a baby macaque hugging an orange plush orangutan" style="display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 50%">
+<p class="rb-cap">my illustrations</p>
+</div>
+<div class="rb-polaroid" style="transform: rotate(1.6deg)">
+<span class="rb-tape rb-kraft" style="top: -.5em; left: 38%; width: 3.2em; transform: rotate(3deg)"></span>
+<img src="assets/images/12012cebebc9a7000c6b561b9381e262.jpg" alt="A hand-painted blue bookmark with cherry blossoms and the words ‘A little pause in an endless story’" style="display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 55% 50%">
+<p class="rb-cap">little experiments</p>
+</div>
+<div class="rb-polaroid" style="transform: rotate(-1.8deg); margin-top: .6em">
+<span class="rb-tape rb-pink" style="top: -.5em; right: 22%; width: 3.4em; transform: rotate(-4deg)"></span>
+<img src="assets/images/49a4b6f1f4b37c9281717b99ac561152.jpg" alt="A calm lake at sunset, framed by leaves, with hills and a small boat on the water" style="display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 50%">
+<p class="rb-cap">everyday moments</p>
+</div>
+</div>
+<p class="rb-folio" style="margin-top: 0">7</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="justify-content: center; gap: 1.1em">
+<p class="rb-kicker">The end of Book 01</p>
+<h2 class="rb-h2" style="font-size: 2.3em">Next on the shelf…</h2>
+<button class="rb-scrap rb-kraft rb-nextbook" onClick="{{R.nextBook}}" aria-label="Open Book 02: The Journey So Far" style="transform: rotate(-1.5deg); margin-right: 2em">
+<span class="rb-tape rb-sage" style="top: -.5em; right: 1em; transform: rotate(8deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 02</p>
+<p style="margin: .25em 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.35em">The Journey So Far</p>
+<span class="rb-nb-go">Open this book <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19 M13 6 L19 12 L13 18"></path></svg></span>
+</button>
+<div class="rb-end-actions">
+<button class="rb-btn-text" onClick="{{R.restart}}">Read again</button>
+</div>
+<p class="rb-folio">8</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+</div>
+
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<button class="rb-corner rb-l {{R.foldCls}}" onClick="{{R.prev}}" aria-label="Turn back a page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.showNextCorner}}" hint-placeholder-val="{{ true }}">
+<button class="{{R.nextCornerCls}}" onClick="{{R.next}}" aria-label="Turn the page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="rb-tabs">
+<button class="rb-tab rb-t1 {{R.tabC.a}}" onClick="{{R.toS0}}" aria-label="Opening page"><span>Hello</span></button>
+<button class="rb-tab rb-t2 {{R.tabC.b}}" onClick="{{R.toS1}}" aria-label="Chapter 01: The Basics"><span>Ch. 01</span></button>
+<button class="rb-tab rb-t3 {{R.tabC.c}}" onClick="{{R.toS2}}" aria-label="Chapter 02: Beyond the Design Screen"><span>Ch. 02</span></button>
+<button class="rb-tab rb-t4 {{R.tabC.d}}" onClick="{{R.toS3}}" aria-label="Chapter 03: Things I Believe In"><span>Ch. 03</span></button>
+<button class="rb-tab rb-t5 {{R.tabC.e}}" onClick="{{R.toS3r}}" aria-label="Chapter 04: A Little Collection of Things I Love"><span>Ch. 04</span></button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{R.bk2}}" hint-placeholder-val="{{ false }}">
+<div class="rb-wrap {{R.wrapCls}}">
+<div class="rb-d3 rb-back3d" style="background-color: #486249"></div>
+<div class="rb-d3 rb-spine3d" style="background-color: #435B44; color: #F7EEDF"><span>The Journey So Far</span></div>
+<div class="rb-d3 rb-foot3d" style="background-color: #435B44"><i></i></div>
+
+<div class="rb-book">
+<div class="rb-shadowR"></div>
+<div class="rb-shadowL" style="opacity: {{R.shL.o}}; transition: {{R.shL.t}}"></div>
+<div class="rb-board rb-cloth" style="background-color: #4E6A4F">
+<div class="rb-endpaper rb-ep-r"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-r"></div></div>
+</div>
+<div class="rb-edgeR" style="width: {{R.eR.w}}"></div>
+<div class="rb-edgeL" style="width: {{R.eL.w}}; opacity: {{R.eL.o}}; transition: {{R.eL.t}}"></div>
+
+<!-- LEAF 0 -->
+<div class="rb-leaf rb-cover {{R.L.c0}}" style="z-index: {{R.L.z0}}; transition: {{R.L.t0}}">
+<div class="rb-face rb-front rb-cloth {{R.V.f0}}" style="background-color: #4E6A4F; color: #F7EEDF">
+<div class="rb-grain"></div><div class="rb-cv-tex"></div><div class="rb-cv-hinge"></div><span class="mcw"><span class="mc mc-rb mc-wide"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<svg style="position: absolute; left: -20cqw; bottom: 0; width: 140cqw; height: 78.1cqw" viewBox="0 0 320 250" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 70 C70 50 120 110 190 140 C240 162 280 200 320 250 L0 250 Z" fill="#F7EEDF" opacity=".12"></path>
+<path d="M0 130 C60 112 110 150 160 186 C190 208 210 230 230 250 L0 250 Z" fill="#F7EEDF" opacity=".17"></path>
+<path d="M28 228 C78 220 70 176 120 168 C172 160 160 112 214 104" fill="none" stroke="#F3E4CB" stroke-width="2" stroke-linecap="round" stroke-dasharray=".5 7"></path>
+<path d="M232 84 L234.5 92 L242 94 L234.5 96 L232 104 L229.5 96 L222 94 L229.5 92 Z" fill="#F3E4CB"></path>
+<circle cx="28" cy="228" r="2.6" fill="#F3E4CB"></circle>
+</svg>
+<span class="mc-no">No. 02</span>
+<span style="position: absolute; top: 19.2cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">The Journey<br>So Far</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Every step,<br>a small story</span>
+</span>
+<span class="mc-by">Sabina Aryal</span></span></span>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+<div class="rb-face rb-back rb-cloth {{R.V.b0}}" style="background-color: #4E6A4F">
+<div class="rb-endpaper rb-ep-l"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-l"></div></div>
+<div class="rb-pg rb-rise" style="align-items: center; justify-content: center; gap: 1.2em">
+<div class="rb-scrap rb-kraft" style="width: 14.5em; transform: rotate(-1.5deg); text-align: center; padding: 1.2em 1.2em 1.3em">
+<span class="rb-tape rb-pink" style="top: -.5em; right: -.8em; transform: rotate(24deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 02 of 07</p>
+<p style="margin: .3em 0 .4em; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.5em; line-height: 1.05">The Journey So Far</p>
+<p class="rb-hand" style="margin: 0; font-size: 1em; line-height: 1.15; color: #4A2A1E">From understanding technology to designing the experiences people have with it.</p>
+</div>
+<div style="transform: rotate(2deg)"><svg viewBox="0 0 200 70" width="11em" height="3.9em" aria-hidden="true" fill="none" stroke="#5A4636" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="22" width="34" height="22" rx="2" fill="#FBF7EE"></rect><path d="M4 48 H46"></path><path d="M16 30 l-4 4 4 4 M34 30 l4 4 -4 4 M27 29 l-4 10"></path><path d="M52 36 C 80 10, 110 60, 140 30" stroke-dasharray=".1 5" stroke-width="1.8"></path><path d="M136 28 l5 2 -2 5" ></path><path d="M152 52 L 186 18 L 192 24 L 158 58 Z" fill="#E4BBB2"></path><path d="M152 52 L 158 58 L 148 61 Z" fill="#5A4636"></path></svg></div>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+</div>
+
+<!-- LEAF 1 -->
+<div class="rb-leaf rb-paper {{R.L.c1}}" style="z-index: {{R.L.z1}}; transition: {{R.L.t1}}">
+<div class="rb-face rb-front {{R.V.f1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .95em">
+<div class="rb-head"><p class="rb-kicker">Opening page</p><h2 class="rb-h2">Where It All Began</h2></div>
+<p class="rb-body">My journey began with an interest in technology.</p>
+<p class="rb-body">Studying Computer Science introduced me to the technical side of digital products — how applications are developed, how systems work, and how different components come together.</p>
+<p class="rb-body">But somewhere along the way, I became increasingly interested in another question:</p>
+<div class="rb-scrap rb-lined rb-torn rb-quote-note" style="transform: rotate(-1.2deg)">
+<span class="rb-tape rb-sage" style="top: -.5em; left: 1.2em; transform: rotate(-6deg)"></span>
+<p>How do people actually experience the technology we build?</p>
+</div>
+<p class="rb-folio">1</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .95em">
+<p class="rb-kicker">Opening page, continued</p>
+<p class="rb-body">That curiosity led me toward UI/UX design, where I found a way to combine my technical background with creativity, visual thinking, and problem-solving.</p>
+<div class="rb-scrap rb-cream" style="transform: rotate(1deg); padding: 1em 1.1em .9em; margin: .2em .4em 0">
+<span class="rb-tape rb-kraft" style="top: -.5em; left: 42%; transform: rotate(-3deg)"></span>
+<p class="rb-scrap-t" style="margin-bottom: .6em">The route so far</p>
+<ul class="rb-route">
+<li><b>2019</b><span>Bachelor’s in CSIT begins</span></li>
+<li><b>2023</b><span>First internship · SyronX Technology</span></li>
+<li><b>2024</b><span>Intosoft Pvt. Ltd. · then Devfinity LLC</span></li>
+<li><b>2025</b><span>Devfinity Solutions Pvt. Ltd.</span></li>
+<li class="rb-now"><b>2026</b><span>Master’s in IT, alongside work</span></li>
+</ul>
+</div>
+<p class="rb-folio">2</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+</div>
+
+<!-- LEAF 2 -->
+<div class="rb-leaf rb-paper {{R.L.c2}}" style="z-index: {{R.L.z2}}; transition: {{R.L.t2}}">
+<div class="rb-face rb-front {{R.V.f2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .7em">
+<div class="rb-head"><p class="rb-kicker">Chapter 01</p><h2 class="rb-h2">Building the Foundation</h2></div>
+<div class="rb-catalog" style="padding: .75em 1em .7em">
+<div class="rb-cat-head"><b>Record card · Undergraduate</b><i>2019–2024</i></div>
+<dl style="margin: 0">
+<div class="rb-cat-row"><dt>Degree</dt><dd>Bachelor’s in Computer Science and Information Technology</dd></div>
+<div class="rb-cat-row"><dt>University</dt><dd>Tribhuvan University</dd></div>
+<div class="rb-cat-row" style="border-bottom: 0"><dt>College</dt><dd>Amrit Science Campus (ASCOL)</dd></div>
+</dl>
+</div>
+<p class="rb-body">My undergraduate studies provided a foundation in computer science, programming, software development, databases, and information technology.</p>
+<p class="rb-body">This technical background continues to influence how I approach design, especially when considering functionality, implementation, and collaboration with developers.</p>
+<p class="rb-folio">3</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .6em">
+<div class="rb-head"><p class="rb-kicker">Chapter 02</p><h2 class="rb-h2">Discovering UI/UX</h2></div>
+<p class="rb-body">As I explored the world of digital products, I became interested in the relationship between users and interfaces. I started paying closer attention to:</p>
+<div class="rb-scrap rb-lined" style="transform: rotate(-.8deg); padding: .75em 1em .55em; margin: 0 .3em">
+<span class="rb-tape rb-pink" style="top: -.55em; left: 50%; margin-left: -2.2em; transform: rotate(2deg)"></span>
+<ol class="rb-beliefs" style="font-size: .8em">
+<li><b>01</b><span>How people navigate applications.</span></li>
+<li><b>02</b><span>How visual hierarchy helps users understand information.</span></li>
+<li><b>03</b><span>How layout and interaction influence usability.</span></li>
+<li><b>04</b><span>How design can simplify complex workflows.</span></li>
+<li><b>05</b><span>How creativity and functionality can work together.</span></li>
+</ol>
+</div>
+<p class="rb-hand" style="margin: 0; font-size: .95em; line-height: 1.15; color: #4A2A1E">What started as an interest gradually became a professional direction.</p>
+<p class="rb-folio">4</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+</div>
+
+<!-- LEAF 3 -->
+<div class="rb-leaf rb-paper {{R.L.c3}}" style="z-index: {{R.L.z3}}; transition: {{R.L.t3}}">
+<div class="rb-face rb-front {{R.V.f3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<div class="rb-head"><p class="rb-kicker">Chapter 03</p><h2 class="rb-h2">My First Steps Into the Industry</h2></div>
+<div class="rb-ticket" style="transform: rotate(-1deg)">
+<span class="rb-tape rb-sage" style="top: -.5em; right: 1.4em; transform: rotate(6deg)"></span>
+<p class="rb-ticket-when">September 2023 – January 2024</p>
+<p class="rb-ticket-role">UI/UX Designer Intern</p>
+<p class="rb-ticket-org">SyronX Technology</p>
+<p class="rb-body">My first professional design experience introduced me to real-world projects and the process of turning ideas into interfaces. It was an opportunity to explore wireframing, prototyping, website redesign, and application interface design.</p>
+</div>
+<div class="rb-ticket" style="transform: rotate(.8deg)">
+<span class="rb-tape rb-pink" style="top: -.5em; left: 1.2em; transform: rotate(-5deg)"></span>
+<p class="rb-ticket-when">February 2024 – May 2024</p>
+<p class="rb-ticket-role">UI/UX Designer Intern</p>
+<p class="rb-ticket-org">Intosoft Pvt. Ltd.</p>
+<p class="rb-body">I continued developing my design skills through landing pages, dashboards, and collaborative design work. This experience helped me understand how feedback and communication contribute to better digital experiences.</p>
+</div>
+<p class="rb-folio">5</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<div class="rb-head"><p class="rb-kicker">Chapter 04</p><h2 class="rb-h2">Continuing to Grow</h2></div>
+<div class="rb-ticket" style="transform: rotate(.8deg)">
+<span class="rb-tape rb-kraft" style="top: -.5em; left: 1.4em; transform: rotate(-4deg)"></span>
+<p class="rb-ticket-when">May 2024 – September 2025</p>
+<p class="rb-ticket-role">Associate UI/UX Designer</p>
+<p class="rb-ticket-org">Devfinity LLC</p>
+<p class="rb-body">Moving into a professional design role gave me opportunities to work on broader digital experiences, improve existing applications, establish visual consistency, and collaborate more closely with developers.</p>
+</div>
+<div class="rb-ticket" style="transform: rotate(-1deg)">
+<span class="rb-tape rb-sage" style="top: -.5em; right: 1.2em; transform: rotate(5deg)"></span>
+<p class="rb-ticket-when">September 2025 – December 2026</p>
+<p class="rb-ticket-role">Associate UI/UX Designer</p>
+<p class="rb-ticket-org">Devfinity Solutions Pvt. Ltd.</p>
+<p class="rb-body">I worked on websites, web applications, dashboards, responsive interfaces, and design quality. My responsibilities also expanded into Power BI dashboard design, UI testing, and AI-assisted design exploration.</p>
+</div>
+<p class="rb-folio">6</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+</div>
+
+<!-- LEAF 4 -->
+<div class="rb-leaf rb-paper {{R.L.c4}}" style="z-index: {{R.L.z4}}; transition: {{R.L.t4}}">
+<div class="rb-face rb-front {{R.V.f4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .7em">
+<div class="rb-head"><p class="rb-kicker">Chapter 05</p><h2 class="rb-h2">The Next Learning Chapter</h2></div>
+<div class="rb-catalog" style="padding: .75em 1em .7em">
+<div class="rb-cat-head"><b>Record card · Postgraduate</b><i>2026–present</i></div>
+<dl style="margin: 0">
+<div class="rb-cat-row"><dt>Degree</dt><dd>Master’s in Information Technology</dd></div>
+<div class="rb-cat-row"><dt>University</dt><dd>Tribhuvan University</dd></div>
+<div class="rb-cat-row" style="border-bottom: 0"><dt>Campus</dt><dd>Padmakanya Campus</dd></div>
+</dl>
+</div>
+<p class="rb-body">Continuing my education while gaining professional experience allows me to strengthen my understanding of technology and broaden my perspective on digital products.</p>
+<p class="rb-body">I’m particularly interested in exploring the relationship between technology, data, design, and user experience.</p>
+<div class="rb-chips" aria-hidden="true"><span>technology</span><span>data</span><span>design</span><span>user experience</span></div>
+<p class="rb-folio">7</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="justify-content: center; gap: 1.1em">
+<p class="rb-kicker">The end of Book 02</p>
+<h2 class="rb-h2" style="font-size: 2.3em">Next on the shelf…</h2>
+<button class="rb-scrap rb-kraft rb-nextbook" onClick="{{R.nextBook}}" aria-label="Open Book 03: Chapters of Experience" style="transform: rotate(-1.5deg); margin-right: 2em">
+<span class="rb-tape rb-pink" style="top: -.5em; right: 1em; transform: rotate(8deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 03</p>
+<p style="margin: .25em 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.35em">Chapters of Experience</p>
+<span class="rb-nb-go">Open this book <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19 M13 6 L19 12 L13 18"></path></svg></span>
+</button>
+<div class="rb-end-actions">
+<button class="rb-btn-text" onClick="{{R.restart}}">Read again</button>
+</div>
+<p class="rb-folio">8</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+</div>
+
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<button class="rb-corner rb-l {{R.foldCls}}" onClick="{{R.prev}}" aria-label="Turn back a page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.showNextCorner}}" hint-placeholder-val="{{ true }}">
+<button class="{{R.nextCornerCls}}" onClick="{{R.next}}" aria-label="Turn the page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="rb-tabs">
+<button class="rb-tab rb-t1 {{R.q.a}}" onClick="{{R.u0}}" aria-label="Opening page: Where It All Began"><span>Begin</span></button>
+<button class="rb-tab rb-t2 {{R.q.b}}" onClick="{{R.u1}}" aria-label="Chapter 01: Building the Foundation"><span>Ch. 01</span></button>
+<button class="rb-tab rb-t3 {{R.q.c}}" onClick="{{R.u2}}" aria-label="Chapter 02: Discovering UI/UX"><span>Ch. 02</span></button>
+<button class="rb-tab rb-t4 {{R.q.d}}" onClick="{{R.u3}}" aria-label="Chapter 03: My First Steps Into the Industry"><span>Ch. 03</span></button>
+<button class="rb-tab rb-t5 {{R.q.e}}" onClick="{{R.u4}}" aria-label="Chapter 04: Continuing to Grow"><span>Ch. 04</span></button>
+<button class="rb-tab rb-t1 {{R.q.f}}" onClick="{{R.u5}}" aria-label="Chapter 05: The Next Learning Chapter"><span>Ch. 05</span></button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{R.bk3}}" hint-placeholder-val="{{ false }}">
+<div class="rb-wrap {{R.wrapCls}}">
+<div class="rb-d3 rb-back3d" style="background-color: #53446A"></div>
+<div class="rb-d3 rb-spine3d" style="background-color: #4D4063; color: #F7EEDF"><span>Chapters of Experience</span></div>
+<div class="rb-d3 rb-foot3d" style="background-color: #4D4063"><i></i></div>
+
+<div class="rb-book">
+<div class="rb-shadowR"></div>
+<div class="rb-shadowL" style="opacity: {{R.shL.o}}; transition: {{R.shL.t}}"></div>
+<div class="rb-board rb-cloth" style="background-color: #5A4A73">
+<div class="rb-endpaper rb-ep-r"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-r"></div></div>
+</div>
+<div class="rb-edgeR" style="width: {{R.eR.w}}"></div>
+<div class="rb-edgeL" style="width: {{R.eL.w}}; opacity: {{R.eL.o}}; transition: {{R.eL.t}}"></div>
+
+<!-- LEAF 0 -->
+<div class="rb-leaf rb-cover {{R.L.c0}}" style="z-index: {{R.L.z0}}; transition: {{R.L.t0}}">
+<div class="rb-face rb-front rb-cloth {{R.V.f0}}" style="background-color: #5A4A73; color: #F7EEDF">
+<div class="rb-grain"></div><div class="rb-cv-tex"></div><div class="rb-cv-hinge"></div><span class="mcw"><span class="mc mc-rb"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span class="mc-no">No. 03</span>
+<svg style="position: absolute; left: 50%; top: 25cqh; width: 59.4cqw; height: 21.9cqw; transform: translateX(-47%)" viewBox="0 0 190 70" aria-hidden="true">
+<g fill="none" stroke="#F3E4CB" stroke-width="1">
+<circle cx="25" cy="35" r="11"></circle><circle cx="60" cy="35" r="11"></circle><circle cx="95" cy="35" r="11"></circle><circle cx="130" cy="35" r="11"></circle><circle cx="165" cy="35" r="11"></circle>
+</g>
+<g fill="#F3E4CB">
+<path d="M60 24 A11 11 0 0 1 60 46 A6 11 0 0 0 60 24 Z"></path>
+<path d="M95 24 A11 11 0 0 1 95 46 Z"></path>
+<path d="M130 24 A11 11 0 0 1 130 46 A6 11 0 0 1 130 24 Z"></path>
+<circle cx="165" cy="35" r="11"></circle>
+</g>
+<g fill="#E8C982">
+<path d="M42 8 L43.2 11.8 L47 13 L43.2 14.2 L42 18 L40.8 14.2 L37 13 L40.8 11.8 Z"></path>
+<path d="M148 56 L149 59 L152 60 L149 61 L148 64 L147 61 L144 60 L147 59 Z"></path>
+<circle cx="112" cy="10" r="1.2"></circle><circle cx="78" cy="60" r="1"></circle>
+</g>
+</svg>
+<span style="position: absolute; bottom: 15.4cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">Chapters of<br>Experience</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Lessons gathered<br>along the way</span>
+</span>
+<span class="mc-by">Sabina Aryal</span></span></span>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+<div class="rb-face rb-back rb-cloth {{R.V.b0}}" style="background-color: #5A4A73">
+<div class="rb-endpaper rb-ep-l"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-l"></div></div>
+<div class="rb-pg rb-rise" style="align-items: center; justify-content: center; gap: 1.2em">
+<div class="rb-scrap rb-kraft" style="width: 14.5em; transform: rotate(1.2deg); text-align: center; padding: 1.2em 1.2em 1.3em">
+<span class="rb-tape rb-sage" style="top: -.5em; left: -.8em; transform: rotate(-24deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 03 of 07</p>
+<p style="margin: .3em 0 .4em; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.5em; line-height: 1.05">Chapters of Experience</p>
+<p class="rb-hand" style="margin: 0; font-size: 1em; line-height: 1.15; color: #4A2A1E">Every role adds a new perspective. Every project adds another chapter.</p>
+</div>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+</div>
+
+<!-- LEAF 1 -->
+<div class="rb-leaf rb-paper {{R.L.c1}}" style="z-index: {{R.L.z1}}; transition: {{R.L.t1}}">
+<div class="rb-face rb-front {{R.V.f1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<div class="rb-head"><p class="rb-kicker">Opening page</p><h2 class="rb-h2">My Professional Story</h2></div>
+<p class="rb-body">My professional journey has allowed me to work across different types of digital experiences, from marketing websites and landing pages to complex web applications and data-driven dashboards.</p>
+<p class="rb-body">Over time, my role has grown beyond creating interfaces. I’ve become increasingly involved in design consistency, implementation reviews, collaboration, and ensuring that the final product reflects the intended experience.</p>
+<div class="rb-sticky" style="transform: rotate(-1.5deg); align-self: flex-start; max-width: 13em; margin-left: .4em"><span class="rb-tape rb-kraft" style="top: -.55em; left: 50%; margin-left: -1.8em; transform: rotate(-3deg); width: 3.6em"></span><p>Here are the chapters that have shaped my professional journey so far.</p></div>
+<p class="rb-folio" style="margin-top: auto">1</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .55em">
+<div class="rb-head"><p class="rb-kicker">Chapter 01</p><h2 class="rb-h2" style="font-size: 1.6em">The Latest Chapter</h2></div>
+<div class="rb-jobtag" style="transform: rotate(-.8deg)"><span class="rb-tape rb-pink" style="top: -.5em; right: 1.2em; transform: rotate(5deg)"></span><p class="rb-job-role">Associate UI/UX Designer <i>· Devfinity Solutions Pvt. Ltd.</i></p><p class="rb-job-meta"><span>September 2025 – December 2026</span><span><svg viewBox="0 0 12 16" width=".7em" height=".95em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 15 C 6 15, 1.5 9.5, 1.5 6 A 4.5 4.5 0 0 1 10.5 6 C 10.5 9.5, 6 15, 6 15 Z"></path><circle cx="6" cy="6" r="1.6"></circle></svg>Maitidevi, Kathmandu</span></p></div>
+<p class="rb-body rb-tight">My role involved designing and refining digital experiences with a focus on usability, visual consistency, and responsive behavior.</p>
+<p class="rb-kicker" style="margin-top: .15em">What I did</p>
+<ul class="rb-did"><li>Design user-friendly and visually engaging websites, considering usability, functionality, and responsive experiences.</li><li>Collaborate with developers to support smooth design handoffs and accurate implementation.</li><li>Design Power BI dashboards to improve data accessibility and support clearer reporting workflows.</li><li>Conduct UI testing on web applications to verify that implemented interfaces align with design specifications.</li></ul>
+<div class="rb-focus"><b>My focus:</b> Creating thoughtful interfaces while maintaining a strong connection between design intent and implementation.</div>
+<p class="rb-folio" style="margin-top: auto">2</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+</div>
+
+<!-- LEAF 2 -->
+<div class="rb-leaf rb-paper {{R.L.c2}}" style="z-index: {{R.L.z2}}; transition: {{R.L.t2}}">
+<div class="rb-face rb-front {{R.V.f2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .55em">
+<div class="rb-head"><p class="rb-kicker">Chapter 02</p><h2 class="rb-h2" style="font-size: 1.6em">A Chapter of Growth</h2></div>
+<div class="rb-jobtag" style="transform: rotate(.8deg)"><span class="rb-tape rb-sage" style="top: -.5em; left: 1.2em; transform: rotate(-5deg)"></span><p class="rb-job-role">Associate UI/UX Designer <i>· Devfinity LLC</i></p><p class="rb-job-meta"><span>May 2024 – September 2025</span><span><svg viewBox="0 0 12 16" width=".7em" height=".95em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 15 C 6 15, 1.5 9.5, 1.5 6 A 4.5 4.5 0 0 1 10.5 6 C 10.5 9.5, 6 15, 6 15 Z"></path><circle cx="6" cy="6" r="1.6"></circle></svg>Baneshwor, Kathmandu</span></p></div>
+<p class="rb-body rb-tight">This role gave me the opportunity to work on web application redesigns, brand communication, and design consistency across digital platforms.</p>
+<p class="rb-kicker" style="margin-top: .15em">What I worked on</p>
+<ul class="rb-did"><li>Redesigned web applications to improve usability, visual consistency, and the overall user experience.</li><li>Designed newsletters to support consistent and engaging brand communication.</li><li>Developed and implemented style guides to maintain design consistency across digital platforms.</li><li>Collaborated with developers during implementation to resolve design inconsistencies and improve design-to-development accuracy.</li></ul>
+<div class="rb-focus"><b>My focus:</b> Improving existing experiences and establishing consistent design standards.</div>
+<p class="rb-folio" style="margin-top: auto">3</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .55em">
+<div class="rb-head"><p class="rb-kicker">Chapter 03</p><h2 class="rb-h2" style="font-size: 1.6em">The First Professional Steps</h2></div>
+<div class="rb-jobtag" style="transform: rotate(-.6deg)"><span class="rb-tape rb-kraft" style="top: -.5em; right: 1.4em; transform: rotate(4deg)"></span><p class="rb-job-role">UI/UX Designer Intern <i>· Intosoft Pvt. Ltd.</i></p><p class="rb-job-meta"><span>February 2024 – May 2024</span><span><svg viewBox="0 0 12 16" width=".7em" height=".95em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 15 C 6 15, 1.5 9.5, 1.5 6 A 4.5 4.5 0 0 1 10.5 6 C 10.5 9.5, 6 15, 6 15 Z"></path><circle cx="6" cy="6" r="1.6"></circle></svg>Narephat, Kathmandu</span></p></div>
+<p class="rb-body rb-tight">This experience helped me develop practical skills in interface design, dashboard design, and collaborative workflows.</p>
+<p class="rb-kicker" style="margin-top: .15em">What I worked on</p>
+<ul class="rb-did"><li>Designed user-friendly landing pages with clear layouts, visual hierarchy, and usability in mind.</li><li>Designed interactive dashboards to improve data accessibility.</li><li>Participated in designing and refining digital experiences based on project feedback.</li><li>Collaborated with developers and project managers to refine UX strategies and support seamless implementation.</li></ul>
+<div class="rb-focus"><b>My focus:</b> Learning to translate requirements into clear, usable digital experiences.</div>
+<p class="rb-folio" style="margin-top: auto">4</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+</div>
+
+<!-- LEAF 3 -->
+<div class="rb-leaf rb-paper {{R.L.c3}}" style="z-index: {{R.L.z3}}; transition: {{R.L.t3}}">
+<div class="rb-face rb-front {{R.V.f3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .55em">
+<div class="rb-head"><p class="rb-kicker">Chapter 04</p><h2 class="rb-h2" style="font-size: 1.6em">Where It All Started</h2></div>
+<div class="rb-jobtag" style="transform: rotate(.7deg)"><span class="rb-tape rb-pink" style="top: -.5em; left: 1.4em; transform: rotate(-4deg)"></span><p class="rb-job-role">UI/UX Designer Intern <i>· SyronX Technology</i></p><p class="rb-job-meta"><span>September 2023 – January 2024</span><span><svg viewBox="0 0 12 16" width=".7em" height=".95em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 15 C 6 15, 1.5 9.5, 1.5 6 A 4.5 4.5 0 0 1 10.5 6 C 10.5 9.5, 6 15, 6 15 Z"></path><circle cx="6" cy="6" r="1.6"></circle></svg>Chabahil, Kathmandu</span></p></div>
+<p class="rb-body rb-tight">My first industry experience introduced me to practical UI/UX design and the process of working on real-world digital products.</p>
+<p class="rb-kicker" style="margin-top: .15em">What I worked on</p>
+<ul class="rb-did"><li>Designed interactive wireframes and prototypes to communicate user flows and interface concepts.</li><li>Revamped a beer company’s website using 3D animations to strengthen its brand identity and improve user engagement.</li><li>Developed and applied a modern color scheme to improve visual appeal and the overall user experience.</li><li>Designed an inventory management system focused on usability and operational efficiency.</li></ul>
+<div class="rb-focus"><b>My focus:</b> Exploring different types of interfaces and discovering how design decisions shape digital experiences.</div>
+<p class="rb-folio" style="margin-top: auto">5</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<div class="rb-head"><p class="rb-kicker">Chapter 05</p><h2 class="rb-h2">A Timeline of Experience</h2></div>
+<div class="rb-scrap rb-cream" style="transform: rotate(-.8deg); padding: 1.1em 1.1em 1em; margin: .3em .4em 0"><span class="rb-tape rb-sage" style="top: -.5em; left: 44%; transform: rotate(3deg)"></span>
+<ul class="rb-route rb-route-lg">
+<li><b>September 2023 – January 2024</b><span>SyronX Technology · UI/UX Designer Intern</span></li>
+<li><b>February 2024 – May 2024</b><span>Intosoft Pvt. Ltd. · UI/UX Designer Intern</span></li>
+<li><b>May 2024 – September 2025</b><span>Devfinity LLC · Associate UI/UX Designer</span></li>
+<li><b>September 2025 – December 2026</b><span>Devfinity Solutions Pvt. Ltd. · Associate UI/UX Designer</span></li>
+</ul>
+</div>
+<p class="rb-folio" style="margin-top: auto">6</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+</div>
+
+<!-- LEAF 4 -->
+<div class="rb-leaf rb-paper {{R.L.c4}}" style="z-index: {{R.L.z4}}; transition: {{R.L.t4}}">
+<div class="rb-face rb-front {{R.V.f4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .7em">
+<div class="rb-head"><p class="rb-kicker">Chapter 06</p><h2 class="rb-h2">What Each Chapter Taught Me</h2></div>
+<div class="rb-scrap rb-lined" style="transform: rotate(.6deg); padding: .8em 1em .55em; margin: .2em .3em 0"><span class="rb-tape rb-pink" style="top: -.55em; left: 50%; margin-left: -2.2em; transform: rotate(-2deg)"></span>
+<ol class="rb-beliefs" style="font-size: .82em">
+<li><b>01</b><span>How to translate requirements into usable interfaces.</span></li>
+<li><b>02</b><span>How to communicate design decisions and collaborate with developers.</span></li>
+<li><b>03</b><span>Why consistency matters across digital products.</span></li>
+<li><b>04</b><span>How to approach redesigns with usability in mind.</span></li>
+<li><b>05</b><span>Why implementation reviews are an important part of the design process.</span></li>
+<li><b>06</b><span>How to adapt to different products, requirements, and workflows.</span></li>
+</ol>
+</div>
+<p class="rb-folio" style="margin-top: auto">7</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="justify-content: center; gap: 1.1em">
+<p class="rb-kicker">The end of Book 03</p>
+<h2 class="rb-h2" style="font-size: 2.3em">Next on the shelf…</h2>
+<button class="rb-scrap rb-kraft rb-nextbook" onClick="{{R.nextBook}}" aria-label="Open Book 04: The Making of Things" style="transform: rotate(-1.5deg); margin-right: 2em">
+<span class="rb-tape rb-sage" style="top: -.5em; right: 1em; transform: rotate(8deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 04</p>
+<p style="margin: .25em 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.35em">The Making of Things</p>
+<span class="rb-nb-go">Open this book <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19 M13 6 L19 12 L13 18"></path></svg></span>
+</button>
+<div class="rb-end-actions">
+<button class="rb-btn-text" onClick="{{R.restart}}">Read again</button>
+</div>
+<p class="rb-folio">8</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+</div>
+
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<button class="rb-corner rb-l {{R.foldCls}}" onClick="{{R.prev}}" aria-label="Turn back a page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.showNextCorner}}" hint-placeholder-val="{{ true }}">
+<button class="{{R.nextCornerCls}}" onClick="{{R.next}}" aria-label="Turn the page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="rb-tabs rb-tabs-7">
+<button class="rb-tab rb-t1 {{R.q3.t0}}" onClick="{{R.v0}}" aria-label="Opening page: My Professional Story"><span>Begin</span></button>
+<button class="rb-tab rb-t2 {{R.q3.t1}}" onClick="{{R.v1}}" aria-label="Chapter 01: The Latest Chapter"><span>Ch. 01</span></button>
+<button class="rb-tab rb-t3 {{R.q3.t2}}" onClick="{{R.v2}}" aria-label="Chapter 02: A Chapter of Growth"><span>Ch. 02</span></button>
+<button class="rb-tab rb-t4 {{R.q3.t3}}" onClick="{{R.v3}}" aria-label="Chapter 03: The First Professional Steps"><span>Ch. 03</span></button>
+<button class="rb-tab rb-t5 {{R.q3.t4}}" onClick="{{R.v4}}" aria-label="Chapter 04: Where It All Started"><span>Ch. 04</span></button>
+<button class="rb-tab rb-t2 {{R.q3.t5}}" onClick="{{R.v5}}" aria-label="Chapter 05: A Timeline of Experience"><span>Ch. 05</span></button>
+<button class="rb-tab rb-t3 {{R.q3.t6}}" onClick="{{R.v6}}" aria-label="Chapter 06: What Each Chapter Taught Me"><span>Ch. 06</span></button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{R.bk4}}" hint-placeholder-val="{{ false }}">
+<div class="rb-wrap {{R.wrapCls}}">
+<div class="rb-d3 rb-back3d" style="background-color: #A25C3A"></div>
+<div class="rb-d3 rb-spine3d" style="background-color: #975636; color: #F7EEDF"><span>The Making of Things</span></div>
+<div class="rb-d3 rb-foot3d" style="background-color: #975636"><i></i></div>
+
+<div class="rb-book">
+<div class="rb-shadowR"></div>
+<div class="rb-shadowL" style="opacity: {{R.shL.o}}; transition: {{R.shL.t}}"></div>
+<div class="rb-board rb-cloth" style="background-color: #B0643F">
+<div class="rb-endpaper rb-ep-r"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-r"></div></div>
+</div>
+<div class="rb-edgeR" style="width: {{R.eR.w}}"></div>
+<div class="rb-edgeL" style="width: {{R.eL.w}}; opacity: {{R.eL.o}}; transition: {{R.eL.t}}"></div>
+
+<!-- LEAF 0 -->
+<div class="rb-leaf rb-cover {{R.L.c0}}" style="z-index: {{R.L.z0}}; transition: {{R.L.t0}}">
+<div class="rb-face rb-front rb-cloth {{R.V.f0}}" style="background-color: #B0643F; color: #F7EEDF">
+<div class="rb-grain"></div><div class="rb-cv-tex"></div><div class="rb-cv-hinge"></div><span class="mcw"><span class="mc mc-rb"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span class="mc-no">No. 04</span>
+<span style="position: absolute; top: 17.5cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">The Making<br>of Things</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Ideas, shaped<br>by hand</span>
+</span>
+<svg style="position: absolute; left: 10.6cqw; bottom: 14.6cqh; width: 84.4cqw; height: 50cqw" viewBox="0 0 200 120" fill="none" stroke="#F3E4CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M8 96 C30 70 52 112 74 86 C90 66 66 56 74 76 C84 100 116 98 128 74"></path>
+<g transform="translate(128 74) rotate(-38)">
+<path d="M0 0 L12 -4.5 L12 4.5 Z" fill="#F3E4CB" stroke="none" opacity=".25"></path>
+<path d="M0 0 L12 -4.5 L12 4.5 Z"></path>
+<path d="M0 0 L4 -1.5 L4 1.5 Z" fill="#F3E4CB"></path>
+<rect x="12" y="-4.5" width="54" height="9"></rect>
+<path d="M12 0 H66" stroke-width=".5" opacity=".6"></path>
+<rect x="66" y="-4.5" width="7" height="9"></rect>
+<rect x="73" y="-4.5" width="8" height="9" rx="2.5"></rect>
+</g>
+</svg>
+<span class="mc-by">Sabina Aryal</span></span></span>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+<div class="rb-face rb-back rb-cloth {{R.V.b0}}" style="background-color: #B0643F">
+<div class="rb-endpaper rb-ep-l"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-l"></div></div>
+<div class="rb-pg rb-rise" style="align-items: center; justify-content: center; gap: 1.2em">
+<div class="rb-scrap rb-kraft" style="width: 14.5em; transform: rotate(-1.2deg); text-align: center; padding: 1.2em 1.2em 1.3em">
+<span class="rb-tape rb-pink" style="top: -.5em; right: -.8em; transform: rotate(24deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 04 of 07</p>
+<p style="margin: .3em 0 .4em; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.5em; line-height: 1.05">The Making of Things</p>
+<p class="rb-hand" style="margin: 0; font-size: 1em; line-height: 1.15; color: #4A2A1E">An assortment of interfaces, websites, and ideas brought to life.</p>
+</div>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+</div>
+
+<!-- LEAF 1 -->
+<div class="rb-leaf rb-paper {{R.L.c1}}" style="z-index: {{R.L.z1}}; transition: {{R.L.t1}}">
+<div class="rb-face rb-front {{R.V.f1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .85em">
+<div class="rb-head"><p class="rb-kicker">Opening page</p><h2 class="rb-h2">A Little of What I Do</h2></div>
+<p class="rb-body">Every project gives me an opportunity to explore a different kind of design challenge.</p>
+<p class="rb-body">From working on detailed web applications and tablet interfaces to creating engaging websites and dashboards, I’ve had the chance to work across different digital experiences.</p>
+<div class="rb-scrap rb-lined rb-torn rb-quote-note" style="transform: rotate(-1deg)"><span class="rb-tape rb-sage" style="top: -.5em; left: 1.2em; transform: rotate(-6deg)"></span><p>This collection brings together a selection of projects I’ve contributed to throughout my journey as a UI/UX designer.</p></div>
+<p class="rb-folio" style="margin-top: auto">1</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .85em">
+<div class="rb-head"><p class="rb-kicker">Chapter 01 · Web Application</p><h2 class="rb-h2">BizVue</h2></div>
+<div class="rb-shot" style="transform: rotate(-1.2deg)"><span class="rb-tape rb-pink" style="top: -.5em; left: 42%; transform: rotate(-3deg)"></span><button class="rb-proj-hit" onClick="{{R.pj0}}" aria-label="View project: BizVue"><img class="rb-art" src="assets/images/8454acaaacf98e3271ad6f02cb591892.jpg" alt="BizVue dashboard on a laptop, with the organizational unit map and kanban board screens behind it" style="aspect-ratio: 4 / 3; border-radius: .2em"><span class="rb-proj-cta">View project →</span></button></div>
+<p class="rb-body">A collaborative team redesign focused on creating a more intuitive, organized, and seamless user experience.</p>
+<p class="rb-folio" style="margin-top: auto">2</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+</div>
+
+<!-- LEAF 2 -->
+<div class="rb-leaf rb-paper {{R.L.c2}}" style="z-index: {{R.L.z2}}; transition: {{R.L.t2}}">
+<div class="rb-face rb-front {{R.V.f2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .85em">
+<div class="rb-head"><p class="rb-kicker">Chapter 02 · Tablet Application</p><h2 class="rb-h2">Punch In / Out System</h2></div>
+<div class="rb-shot" style="transform: rotate(1.2deg)"><span class="rb-tape rb-sage" style="top: -.55em; right: 1.4em; transform: rotate(5deg)"></span><button class="rb-proj-hit" onClick="{{R.pj1}}" aria-label="View project: Punch In / Out System"><img class="rb-art" src="assets/images/0a04196201434d47d58a4e07e5f5e1b0.jpg" alt="Punch In / Out System on three tablets: the punch-in screen, the employee number keypad and the punch-out summary" style="aspect-ratio: 4 / 3; border-radius: .2em"><span class="rb-proj-cta">View project →</span></button></div>
+<p class="rb-body">A tablet-based interface designed around employee time-tracking interactions.</p>
+<p class="rb-folio" style="margin-top: auto">3</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .75em">
+<div class="rb-head"><p class="rb-kicker">Chapter 03</p><h2 class="rb-h2">Websites</h2></div>
+<p class="rb-body">A collection of website projects I’ve worked on, each with its own visual direction and purpose.</p>
+<div class="rb-site" style="transform: rotate(-.8deg)"><span class="rb-tape rb-kraft" style="top: -.5em; left: 1.2em; transform: rotate(-5deg)"></span><button class="rb-proj-hit rb-proj-sm" style="flex: none; width: 8.4em" onClick="{{R.pj2}}" aria-label="View project: CCC of NY"><img class="rb-art" src="assets/images/0eb1b7b17818d90f4cfc483eee1b004d.jpg" alt="Commercial Collection Corporation of NY home and about pages shown as flexible screens draped over a block" style="aspect-ratio: 4 / 3; border-radius: .15em"><span class="rb-proj-cta">View project →</span></button><div class="rb-site-t"><p class="rb-site-n">CCC of NY</p><p class="rb-site-d">A website redesign presenting CCC of NY’s debt recovery services clearly and professionally.</p></div></div>
+<div class="rb-site" style="transform: rotate(.7deg)"><span class="rb-tape rb-pink" style="top: -.5em; right: 1.2em; transform: rotate(5deg)"></span><button class="rb-proj-hit rb-proj-sm" style="flex: none; width: 8.4em" onClick="{{R.pj3}}" aria-label="View project: TOSSD"><img class="rb-art" src="assets/images/0c2a2e985dde057890b15e24ee2ee743.jpg" alt="Tossd home page shown as a flexible screen draped over a block" style="aspect-ratio: 4 / 3; border-radius: .15em"><span class="rb-proj-cta">View project →</span></button><div class="rb-site-t"><p class="rb-site-n">TOSSD</p><p class="rb-site-d">A website design bringing TOSSD’s brand guidelines to life as a cohesive, engaging experience.</p></div></div>
+<p class="rb-folio" style="margin-top: auto">4</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+</div>
+
+<!-- LEAF 3 -->
+<div class="rb-leaf rb-paper {{R.L.c3}}" style="z-index: {{R.L.z3}}; transition: {{R.L.t3}}">
+<div class="rb-face rb-front {{R.V.f3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .9em">
+<p class="rb-kicker">Chapter 03, continued</p>
+<div class="rb-site" style="transform: rotate(.8deg)"><span class="rb-tape rb-sage" style="top: -.5em; left: 1.4em; transform: rotate(-4deg)"></span><button class="rb-proj-hit rb-proj-sm" style="flex: none; width: 8.4em" onClick="{{R.pj4}}" aria-label="View project: ReliaMed"><img class="rb-art" src="assets/images/0b1a9aa86ecd66f32daaeda93d9ef67c.jpg" alt="ReliaMed home and products pages arranged as a three-screen fan with reflections" style="aspect-ratio: 4 / 3; border-radius: .15em"><span class="rb-proj-cta">View project →</span></button><div class="rb-site-t"><p class="rb-site-n">ReliaMed</p><p class="rb-site-d">A website for ReliaMed, refined through multiple rounds to match the client’s needs.</p></div></div>
+<div class="rb-site" style="transform: rotate(-.7deg)"><span class="rb-tape rb-kraft" style="top: -.5em; right: 1.4em; transform: rotate(4deg)"></span><button class="rb-proj-hit rb-proj-sm" style="flex: none; width: 8.4em" onClick="{{R.pj5}}" aria-label="View project: Catalyst Legal"><img class="rb-art" src="assets/images/4e0039c6572a7f479ca05d7d57cfd49d.jpg" alt="Catalyst Legal home, about and counsel pages arranged as a three-screen fan with reflections" style="aspect-ratio: 4 / 3; border-radius: .15em"><span class="rb-proj-cta">View project →</span></button><div class="rb-site-t"><p class="rb-site-n">Catalyst Legal</p><p class="rb-site-d">A website design project for Catalyst Legal, centered around a dark blue visual theme and a professional digital presence.</p></div></div>
+<p class="rb-folio" style="margin-top: auto">5</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<div class="rb-head"><p class="rb-kicker">Chapter 04</p><h2 class="rb-h2">Dashboard Design</h2><p class="rb-sub">beyond websites</p></div>
+<p class="rb-body">A Power BI dashboard design, created to present data in a clear and easy-to-read way.</p>
+<div class="rb-dash"><div class="rb-news" style="transform: rotate(-1.2deg)"><span class="rb-tape rb-pink" style="top: -.55em; left: 12%; transform: rotate(-6deg); width: 3em"></span><span class="rb-tape rb-sage" style="top: -.55em; right: 12%; transform: rotate(5deg); width: 3em"></span><sc-if value="{{R.N.n1}}" hint-placeholder-val="{{ false }}"><button class="rb-pd-shot-link" onClick="{{R.news1}}" aria-label="View full dashboard: {{R.N.n1alt}}"><img class="rb-news-img rb-dash-img" src="{{R.N.n1}}" alt="{{R.N.n1alt}}"><span class="rb-pd-zoom">View full</span></button></sc-if><sc-if value="{{R.N.n1none}}" hint-placeholder-val="{{ true }}"><div class="rb-mock" style="aspect-ratio: 16 / 10"><span>[Power BI dashboard]</span></div></sc-if></div></div>
+<p class="rb-folio" style="margin-top: auto">6</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+</div>
+
+<!-- LEAF 4 -->
+<div class="rb-leaf rb-paper {{R.L.c4}}" style="z-index: {{R.L.z4}}; transition: {{R.L.t4}}">
+<div class="rb-face rb-front {{R.V.f4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .9em">
+<div class="rb-head"><p class="rb-kicker">Closing page</p><h2 class="rb-h2">Every Project, A New Perspective</h2></div>
+<p class="rb-body">Working across different types of digital products has helped me explore different ways of approaching design.</p>
+<div class="rb-scrap rb-cream" style="transform: rotate(1deg); padding: 1em 1.1em; margin: .2em .4em 0"><span class="rb-tape rb-pink" style="top: -.5em; left: 44%; transform: rotate(-3deg)"></span><p class="rb-body" style="margin: 0">Whether it’s organizing a complex application interface or creating a clear and engaging website, I enjoy bringing structure, visual clarity, and thoughtful details into every project.</p></div>
+<p class="rb-folio" style="margin-top: auto">7</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="justify-content: center; gap: 1.1em">
+<p class="rb-kicker">The end of Book 04</p>
+<h2 class="rb-h2" style="font-size: 2.3em">Next on the shelf…</h2>
+<button class="rb-scrap rb-kraft rb-nextbook" onClick="{{R.nextBook}}" aria-label="Open Book 05: Things in My Toolkit" style="transform: rotate(-1.5deg); margin-right: 2em">
+<span class="rb-tape rb-sage" style="top: -.5em; right: 1em; transform: rotate(8deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 05</p>
+<p style="margin: .25em 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.35em">Things in My Toolkit</p>
+<span class="rb-nb-go">Open this book <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19 M13 6 L19 12 L13 18"></path></svg></span>
+</button>
+<div class="rb-end-actions">
+<button class="rb-btn-text" onClick="{{R.restart}}">Read again</button>
+</div>
+<p class="rb-folio">8</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+</div>
+
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<button class="rb-corner rb-l {{R.foldCls}}" onClick="{{R.prev}}" aria-label="Turn back a page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.showNextCorner}}" hint-placeholder-val="{{ true }}">
+<button class="{{R.nextCornerCls}}" onClick="{{R.next}}" aria-label="Turn the page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="rb-tabs">
+<button class="rb-tab rb-t1 {{R.q4.t0}}" onClick="{{R.w0}}" aria-label="Opening page: A Little of What I Do"><span>Begin</span></button>
+<button class="rb-tab rb-t2 {{R.q4.t1}}" onClick="{{R.w1}}" aria-label="Chapter 01: Web Application — BizVue"><span>Ch. 01</span></button>
+<button class="rb-tab rb-t3 {{R.q4.t2}}" onClick="{{R.w2}}" aria-label="Chapter 02: Tablet Application — Punch In / Out System"><span>Ch. 02</span></button>
+<button class="rb-tab rb-t4 {{R.q4.t3}}" onClick="{{R.w3}}" aria-label="Chapter 03: Websites"><span>Ch. 03</span></button>
+<button class="rb-tab rb-t5 {{R.q4.t4}}" onClick="{{R.w4}}" aria-label="Chapter 04: Dashboard Design"><span>Ch. 04</span></button>
+<button class="rb-tab rb-t1 {{R.q4.t5}}" onClick="{{R.w5}}" aria-label="Closing page: Every Project, A New Perspective"><span>Close</span></button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{R.bk5}}" hint-placeholder-val="{{ false }}">
+<div class="rb-wrap {{R.wrapCls}}">
+<div class="rb-d3 rb-back3d" style="background-color: #39556B"></div>
+<div class="rb-d3 rb-spine3d" style="background-color: #354F64; color: #F7EEDF"><span>Things in My Toolkit</span></div>
+<div class="rb-d3 rb-foot3d" style="background-color: #354F64"><i></i></div>
+
+<div class="rb-book">
+<div class="rb-shadowR"></div>
+<div class="rb-shadowL" style="opacity: {{R.shL.o}}; transition: {{R.shL.t}}"></div>
+<div class="rb-board rb-cloth" style="background-color: #3E5C74">
+<div class="rb-endpaper rb-ep-r"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-r"></div></div>
+</div>
+<div class="rb-edgeR" style="width: {{R.eR.w}}"></div>
+<div class="rb-edgeL" style="width: {{R.eL.w}}; opacity: {{R.eL.o}}; transition: {{R.eL.t}}"></div>
+
+<!-- LEAF 0 -->
+<div class="rb-leaf rb-cover {{R.L.c0}}" style="z-index: {{R.L.z0}}; transition: {{R.L.t0}}">
+<div class="rb-face rb-front rb-cloth {{R.V.f0}}" style="background-color: #3E5C74; color: #F7EEDF">
+<div class="rb-grain"></div><div class="rb-cv-tex"></div><div class="rb-cv-hinge"></div><span class="mcw"><span class="mc mc-rb"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span style="position: absolute; inset: 3.33cqh 5cqw 3.33cqh 8.12cqw; border: 0.312cqw solid #3A2E26; opacity: .3"></span>
+<span style="position: absolute; inset: 4.38cqh 6.56cqw 4.38cqh 9.69cqw; border: 0.312cqw solid #3A2E26; opacity: .18"></span>
+<span class="mc-no">No. 05</span>
+<span style="position: absolute; top: 16.7cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">Things in<br>My Toolkit</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Tools, habits &amp;<br>quiet skills</span>
+</span>
+<svg style="position: absolute; left: 50%; bottom: 13.8cqh; width: 40.6cqw; height: 50cqw; transform: translateX(-46%)" viewBox="0 0 120 148" fill="none" stroke="#F3E4CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M47 72 L38 20"></path>
+<path d="M38 20 C34 12 35 5 37 2 C41 6 42 13 38 20 Z" fill="#F3E4CB" opacity=".35"></path>
+<path d="M60 72 V16 M56 72 V16 H64 V72 M56 16 L60 6 L64 16"></path>
+<path d="M72 72 L86 26 M86 26 L89 18 L91 27 Z"></path>
+<path d="M80 72 C84 58 92 52 102 50 C98 60 90 66 80 72 Z"></path>
+<path d="M36 72 H84 V130 C84 138 80 142 74 142 H46 C40 142 36 138 36 130 Z"></path>
+<path d="M33 72 H87" stroke-width="1.4"></path>
+<path d="M44 92 H76" stroke-width=".6" opacity=".5"></path>
+</svg>
+<span class="mc-by">Sabina Aryal</span></span></span>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+<div class="rb-face rb-back rb-cloth {{R.V.b0}}" style="background-color: #3E5C74">
+<div class="rb-endpaper rb-ep-l"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-l"></div></div>
+<div class="rb-pg rb-rise" style="align-items: center; justify-content: center; gap: 1.2em">
+<div class="rb-scrap rb-kraft" style="width: 14.5em; transform: rotate(-1.2deg); text-align: center; padding: 1.2em 1.2em 1.3em">
+<span class="rb-tape rb-sage" style="top: -.5em; right: -.8em; transform: rotate(24deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 05 of 07</p>
+<p style="margin: .3em 0 .4em; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.5em; line-height: 1.05">Things in My Toolkit</p>
+<p class="rb-hand" style="margin: 0; font-size: 1em; line-height: 1.15; color: #4A2A1E">The tools I use, the skills I build, and the things I’m still learning.</p>
+</div>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+</div>
+
+<!-- LEAF 1 -->
+<div class="rb-leaf rb-paper {{R.L.c1}}" style="z-index: {{R.L.z1}}; transition: {{R.L.t1}}">
+<div class="rb-face rb-front {{R.V.f1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .9em">
+<div class="rb-head"><p class="rb-kicker">Opening page</p><h2 class="rb-h2" style="font-size: 1.75em; line-height: 1.08">A designer’s toolkit is more than a collection of software.</h2></div>
+<p class="rb-body">It’s a combination of skills, ways of thinking, processes, and the willingness to keep learning.</p>
+<div class="rb-scrap rb-lined rb-torn rb-quote-note" style="transform: rotate(-1deg)"><span class="rb-tape rb-sage" style="top: -.5em; left: 1.2em; transform: rotate(-6deg)"></span><p>Here are some of the tools and approaches I use to bring ideas to life.</p></div>
+<p class="rb-folio" style="margin-top: auto">1</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .6em">
+<div class="rb-head"><p class="rb-kicker">Chapter 01</p><h2 class="rb-h2">Design Tools</h2></div>
+<ul class="rb-tools"><li><b>Figma</b><span>My primary tool for interface design, prototyping, collaboration, and maintaining design consistency.</span></li><li><b>Figma Make</b><span>For exploring AI-assisted interface creation and translating design ideas into interactive experiences.</span></li><li><b>Adobe Fresco</b><span>For personal illustrations, drawing, painting, and creative experiments.</span></li><li><b>Adobe Photoshop and Illustrator</b><span>For visual editing and supporting creative work.</span></li><li><b>Jira</b><span>For understanding project workflows, managing design tasks, and collaborating with teams.</span></li></ul>
+<p class="rb-folio" style="margin-top: auto">2</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+</div>
+
+<!-- LEAF 2 -->
+<div class="rb-leaf rb-paper {{R.L.c2}}" style="z-index: {{R.L.z2}}; transition: {{R.L.t2}}">
+<div class="rb-face rb-front {{R.V.f2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .6em">
+<div class="rb-head"><p class="rb-kicker">Chapter 02</p><h2 class="rb-h2">AI-Powered Tools</h2></div>
+<p class="rb-body rb-tight">I’m exploring how artificial intelligence can become a creative partner in the design process — helping me explore ideas, experiment with different directions, and bring concepts closer to reality.</p>
+<ul class="rb-tools rb-tools-ai"><li><b>Google Stitch</b><span>For exploring UI concepts, generating interface layouts, and experimenting with different visual directions.</span></li><li><b>Claude</b><span>For design exploration, refining ideas, developing concepts, and assisting with AI-powered design workflows.</span></li><li><b>Gemini</b><span>For brainstorming, visual exploration, and exploring alternative approaches to design problems.</span></li><li><b>ChatGPT</b><span>For brainstorming, organizing ideas, refining design requirements, and exploring creative solutions.</span></li></ul>
+<p class="rb-folio" style="margin-top: auto">3</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .9em">
+<div class="rb-head"><p class="rb-kicker">Chapter 03</p><h2 class="rb-h2">Design Skills</h2></div>
+<div class="rb-scrap rb-kraft rb-skillcard" style="transform: rotate(-.8deg)"><span class="rb-tape rb-pink" style="top: -.5em; left: 44%; transform: rotate(-4deg)"></span><div class="rb-skills"><span>UI Design</span><span>UX Design</span><span>Wireframing</span><span>Prototyping</span><span>Responsive Design</span><span>Visual Hierarchy</span><span>Layout and Composition</span><span>Typography</span><span>Design Systems</span><span>Interaction Design</span><span>UI Quality Assurance</span><span>Design-to-Development Review</span></div></div>
+<p class="rb-folio" style="margin-top: auto">4</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+</div>
+
+<!-- LEAF 3 -->
+<div class="rb-leaf rb-paper {{R.L.c3}}" style="z-index: {{R.L.z3}}; transition: {{R.L.t3}}">
+<div class="rb-face rb-front {{R.V.f3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<div class="rb-head"><p class="rb-kicker">Chapter 04</p><h2 class="rb-h2">How I Approach Design</h2></div>
+<ol class="rb-steps"><li style="transform: rotate(-1.2deg)"><i>01</i><b>Understand</b><span>Clarify the problem, requirements, and intended users.</span></li><li style="transform: rotate(1deg)"><i>02</i><b>Organize</b><span>Structure information and map out the experience.</span></li><li style="transform: rotate(.8deg)"><i>03</i><b>Explore</b><span>Consider different layouts, patterns, and design directions.</span></li><li style="transform: rotate(-.9deg)"><i>04</i><b>Design</b><span>Develop the interface and its interactions.</span></li><li style="transform: rotate(-.6deg)"><i>05</i><b>Refine</b><span>Review, gather feedback, test, and improve.</span></li><li style="transform: rotate(1.1deg)"><i>06</i><b>Collaborate</b><span>Work with the wider team to help bring the experience to life.</span></li></ol>
+<p class="rb-folio" style="margin-top: auto">5</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .75em">
+<div class="rb-head"><p class="rb-kicker">Chapter 05</p><h2 class="rb-h2">Exploring New Possibilities</h2></div>
+<p class="rb-body" style="font-size: .7em; line-height: 1.6">I’m increasingly interested in AI-assisted design workflows and how they can support creativity, speed up exploration, and make room for more thoughtful design decisions.</p>
+<div class="rb-sticky" style="align-self: flex-end; margin-top: .4em"><p>continued on the next page →</p></div>
+<p class="rb-folio" style="margin-top: auto">6</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+</div>
+
+<!-- LEAF 4 -->
+<div class="rb-leaf rb-paper {{R.L.c4}}" style="z-index: {{R.L.z4}}; transition: {{R.L.t4}}">
+<div class="rb-face rb-front {{R.V.f4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .9em">
+<p class="rb-kicker">Chapter 05, continued</p>
+<div class="rb-scrap rb-lined" style="transform: rotate(.8deg); padding: 1.1em 1.2em 1.2em"><span class="rb-tape rb-kraft" style="top: -.5em; right: 1.4em; transform: rotate(5deg)"></span><p class="rb-hand" style="margin: 0 0 .45em; font-size: 1.25em; color: #8A4430">Areas I’m exploring:</p><ul class="rb-did" style="gap: .55em; font-size: 1.12em"><li>AI-first design workflows.</li><li>AI-assisted prototyping and interface generation.</li><li>Advanced prototyping.</li><li>Product design thinking.</li><li>UX research and usability evaluation.</li><li>Data visualization and dashboard design.</li></ul></div>
+<p class="rb-folio" style="margin-top: auto">7</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="justify-content: center; gap: 1.1em">
+<p class="rb-kicker">The end of Book 05</p>
+<h2 class="rb-h2" style="font-size: 2.3em">Next on the shelf…</h2>
+<button class="rb-scrap rb-kraft rb-nextbook" onClick="{{R.nextBook}}" aria-label="Open Book 06: Between the Lines" style="transform: rotate(-1.5deg); margin-right: 2em">
+<span class="rb-tape rb-pink" style="top: -.5em; right: 1em; transform: rotate(8deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 06</p>
+<p style="margin: .25em 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.35em">Between the Lines</p>
+<span class="rb-nb-go">Open this book <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19 M13 6 L19 12 L13 18"></path></svg></span>
+</button>
+<div class="rb-end-actions">
+<button class="rb-btn-text" onClick="{{R.restart}}">Read again</button>
+</div>
+<p class="rb-folio">8</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+</div>
+
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<button class="rb-corner rb-l {{R.foldCls}}" onClick="{{R.prev}}" aria-label="Turn back a page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.showNextCorner}}" hint-placeholder-val="{{ true }}">
+<button class="{{R.nextCornerCls}}" onClick="{{R.next}}" aria-label="Turn the page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="rb-tabs">
+<button class="rb-tab rb-t1 {{R.q3.t0}}" onClick="{{R.v0}}" aria-label="Opening page"><span>Begin</span></button>
+<button class="rb-tab rb-t2 {{R.q3.t1}}" onClick="{{R.v1}}" aria-label="Chapter 01: Design Tools"><span>Ch. 01</span></button>
+<button class="rb-tab rb-t3 {{R.q3.t2}}" onClick="{{R.v2}}" aria-label="Chapter 02: AI-Powered Tools"><span>Ch. 02</span></button>
+<button class="rb-tab rb-t4 {{R.q3.t3}}" onClick="{{R.v3}}" aria-label="Chapter 03: Design Skills"><span>Ch. 03</span></button>
+<button class="rb-tab rb-t5 {{R.q3.t4}}" onClick="{{R.v4}}" aria-label="Chapter 04: How I Approach Design"><span>Ch. 04</span></button>
+<button class="rb-tab rb-t2 {{R.q3.t5}}" onClick="{{R.v5}}" aria-label="Chapter 05: Exploring New Possibilities"><span>Ch. 05</span></button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{R.bk6}}" hint-placeholder-val="{{ false }}">
+<div class="rb-wrap {{R.wrapCls}}">
+<div class="rb-d3 rb-back3d" style="background-color: #8E6B30"></div>
+<div class="rb-d3 rb-spine3d" style="background-color: #84642D; color: #F7EEDF"><span>Between the Lines</span></div>
+<div class="rb-d3 rb-foot3d" style="background-color: #84642D"><i></i></div>
+
+<div class="rb-book">
+<div class="rb-shadowR"></div>
+<div class="rb-shadowL" style="opacity: {{R.shL.o}}; transition: {{R.shL.t}}"></div>
+<div class="rb-board rb-cloth" style="background-color: #9A7434">
+<div class="rb-endpaper rb-ep-r"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-r"></div></div>
+</div>
+<div class="rb-edgeR" style="width: {{R.eR.w}}"></div>
+<div class="rb-edgeL" style="width: {{R.eL.w}}; opacity: {{R.eL.o}}; transition: {{R.eL.t}}"></div>
+
+<!-- LEAF 0 -->
+<div class="rb-leaf rb-cover {{R.L.c0}}" style="z-index: {{R.L.z0}}; transition: {{R.L.t0}}">
+<div class="rb-face rb-front rb-cloth {{R.V.f0}}" style="background-color: #9A7434; color: #F7EEDF">
+<div class="rb-grain"></div><div class="rb-cv-tex"></div><div class="rb-cv-hinge"></div><span class="mcw"><span class="mc mc-rb"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<svg style="position: absolute; left: 8.12cqw; right: 5cqw; top: 31.2cqh; width: 86.9cqw; height: 62.5cqw" viewBox="0 0 278 200" aria-hidden="true">
+<g stroke="#F7EEDF" stroke-width=".8" opacity=".35"><path d="M18 10 H260"></path><path d="M18 46 H260"></path><path d="M18 154 H260"></path><path d="M18 190 H260"></path></g>
+</svg>
+<span class="mc-no">No. 06</span>
+<span style="position: absolute; top: 43.3cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 4.38cqw; align-items: center">
+<span class="mc-ttl">Between<br>the Lines</span>
+</span>
+<span style="position: absolute; top: 73.3cqh; left: 8.12cqw; right: 5cqw; margin: 0; text-align: center; font-family: 'Caveat', cursive; font-size: 6.88cqw; color: #F7EEDF">a sketchbook, kept loosely</span>
+<svg style="position: absolute; right: 8.12cqw; top: 11.2cqh; width: 37.5cqw; height: 30cqw" viewBox="0 0 150 120" fill="none" stroke="#F3E4CB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M14 112 C46 84 96 46 144 8"></path>
+<path d="M144 8 C116 8 80 30 56 72 C86 66 120 44 144 8 Z"></path>
+<path d="M144 8 C140 34 120 62 76 80"></path>
+<path d="M118 28 L100 30 M106 40 L86 46 M94 52 L74 60 M126 36 L118 52 M114 50 L104 66" stroke-width=".6" opacity=".7"></path>
+</svg>
+<span class="mc-by">Sabina Aryal</span></span></span>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+<div class="rb-face rb-back rb-cloth {{R.V.b0}}" style="background-color: #9A7434">
+<div class="rb-endpaper rb-ep-l"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-l"></div></div>
+<div class="rb-pg rb-rise" style="align-items: center; justify-content: center; gap: 1.2em">
+<div class="rb-scrap rb-kraft" style="width: 14.5em; transform: rotate(-1.2deg); text-align: center; padding: 1.2em 1.2em 1.3em">
+<span class="rb-tape rb-pink" style="top: -.5em; right: -.8em; transform: rotate(24deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 06 of 07</p>
+<p style="margin: .3em 0 .4em; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.5em; line-height: 1.05">Between the Lines</p>
+<p class="rb-hand" style="margin: 0; font-size: 1em; line-height: 1.15; color: #4A2A1E">Not everything I create needs a purpose. Sometimes, creating is enough.</p>
+</div>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+</div>
+
+<!-- LEAF 1 -->
+<div class="rb-leaf rb-paper {{R.L.c1}}" style="z-index: {{R.L.z1}}; transition: {{R.L.t1}}">
+<div class="rb-face rb-front {{R.V.f1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<p class="rb-kicker">Opening page</p>
+<p class="rb-body" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.05em; line-height: 1.25">Away from screens, requirements, and design decisions, there’s another side of my creativity.</p>
+<p class="rb-body">I like drawing, painting, experimenting with colors, and occasionally turning a simple idea into something visual.</p>
+<p class="rb-body">This isn’t a professional art portfolio. It’s more like a personal sketchbook: a place for little experiments, unfinished ideas, things I’m proud of, and things I simply enjoyed making.</p>
+<p class="rb-hand rb-welcome">Welcome to the pages between the lines.</p>
+<p class="rb-folio" style="margin-top: auto">1</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .7em">
+<div class="rb-head"><p class="rb-kicker">Chapter 01</p><h2 class="rb-h2">A Little Sketchbook</h2></div>
+<p class="rb-sk-desc">A visual gallery of my artworks.</p>
+<div class="rb-masonry"><div><div class="rb-thumb" style="transform: rotate(-1.5deg)"><span class="rb-tape rb-pink" style="top: -.5em; left: 50%; margin-left: -1.3em; width: 2.6em; height: .9em; transform: rotate(-4deg)"></span><img class="rb-art" src="assets/images/b997fbab5f7266bace77157f5475c477.jpg" alt="Oil pastel sunset over a lake, with pine trees and a small boat" style="aspect-ratio: 3 / 4"></div><div class="rb-thumb" style="transform: rotate(1.2deg)"><img class="rb-art" src="assets/images/6d5bf1c8aab684e762f56bee97755b1f.jpg" alt="Pencil sketch of a woman in profile with a loose ponytail" style="aspect-ratio: 4 / 3"></div></div><div><div class="rb-thumb" style="transform: rotate(1.4deg)"><span class="rb-tape rb-sage" style="top: -.45em; right: .6em; width: 2.6em; height: .9em; transform: rotate(6deg)"></span><img class="rb-art" src="assets/images/d9dc1bced81e801638912a0bf977a24a.jpg" alt="Acrylic painting of orange flowers against a blue sky" style="aspect-ratio: 4 / 3"></div><div class="rb-thumb" style="transform: rotate(-1deg)"><span class="rb-tape rb-kraft" style="bottom: -.45em; left: 30%; width: 2.6em; height: .9em; transform: rotate(3deg)"></span><img class="rb-art" src="assets/images/300406cfc108e3c5207999f5028703e3.jpg" alt="Digital illustration of Saraswati seated on a pink lotus, playing the veena" style="aspect-ratio: 3 / 4"></div></div></div>
+<p class="rb-folio" style="margin-top: auto">2</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+</div>
+
+<!-- LEAF 2 -->
+<div class="rb-leaf rb-paper {{R.L.c2}}" style="z-index: {{R.L.z2}}; transition: {{R.L.t2}}">
+<div class="rb-face rb-front {{R.V.f2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .7em">
+<div class="rb-head"><p class="rb-kicker">Chapter 02</p><h2 class="rb-h2">Digital Doodles</h2></div>
+<p class="rb-sk-desc">My digital illustrations and creative experiments.</p>
+<div class="rb-gal3"><div class="rb-thumb" style="transform: rotate(-1.4deg)"><span class="rb-tape rb-pink" style="top: -.5em; left: 36%; transform: rotate(-5deg)"></span><img class="rb-art" src="assets/images/232ed229ad3c7f3df735b6c3a663c42b.jpg" alt="Digital illustration of a penguin walking through snow towards a tall mountain" style="aspect-ratio: 3 / 4"></div><div class="rb-gal3-col"><div class="rb-thumb" style="transform: rotate(1.8deg)"><span class="rb-tape rb-sage" style="top: -.45em; left: 26%; width: 2.4em; height: .9em; transform: rotate(5deg)"></span><img class="rb-art" src="assets/images/8f39664dcb22ed3f2a5a9f72ac7ae3da.jpg" alt="Digital illustration of snowy mountains reflected in a still lake at night" style="aspect-ratio: 3 / 4"></div><div class="rb-thumb" style="transform: rotate(-1.2deg)"><img class="rb-art" src="assets/images/b43e400652081982484565c9c1e12881.jpg" alt="Digital illustration of a couple embracing, with watercolour splashes behind them" style="aspect-ratio: 3 / 4"></div></div></div>
+<p class="rb-folio" style="margin-top: auto">3</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .7em">
+<div class="rb-head"><p class="rb-kicker">Chapter 03</p><h2 class="rb-h2">Color Outside the Lines</h2></div>
+<p class="rb-sk-desc">Oil pastel experiments, traditional artwork, and hand-drawn pieces.</p>
+<div class="rb-pastels"><div class="rb-polaroid rb-nocap" style="transform: rotate(-3deg)"><span class="rb-tape rb-kraft" style="top: -.5em; left: 30%; width: 2.8em; transform: rotate(-6deg)"></span><img class="rb-art" src="assets/images/38a8bfa12406005a72d17d9098d95f8b.jpg" alt="Round oil pastel seascape with dark cliffs under a red and yellow sunset" style="aspect-ratio: 1 / 1"></div><div class="rb-polaroid rb-nocap" style="transform: rotate(2.5deg); margin-top: .7em"><span class="rb-tape rb-pink" style="top: -.5em; left: 30%; width: 2.8em; transform: rotate(5deg)"></span><img class="rb-art" src="assets/images/1737c8ea36e75ece72bafbd7be821482.jpg" alt="Oil pastel drawing of a peaceful seated Buddha on a yellow background" style="aspect-ratio: 4 / 5"></div></div>
+<p class="rb-folio" style="margin-top: auto">4</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+</div>
+
+<!-- LEAF 3 -->
+<div class="rb-leaf rb-paper {{R.L.c3}}" style="z-index: {{R.L.z3}}; transition: {{R.L.t3}}">
+<div class="rb-face rb-front {{R.V.f3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .9em">
+<p class="rb-kicker">Chapter 03, continued</p>
+<div class="rb-thumb" style="transform: rotate(1deg); margin: .3em .4em 0"><span class="rb-tape rb-sage" style="top: -.5em; left: 40%; transform: rotate(-3deg)"></span><img class="rb-art" src="assets/images/d99c11ba27e2bcd45cfb1277fe916fbd.jpg" alt="Oil pastel landscape of a yellow and a pink blossom tree beside a winding road" style="aspect-ratio: 4 / 3"></div>
+<div class="rb-polaroid rb-nocap" style="transform: rotate(-3deg); width: 52%; align-self: flex-end; margin-right: .6em"><span class="rb-tape rb-pink" style="top: -.5em; left: 30%; width: 2.8em; transform: rotate(5deg)"></span><img class="rb-art" src="assets/images/15d574df9e02ec3edd4ff383013447bc.jpg" alt="Oil pastel landscape of a windmill behind rows of colourful tulip fields" style="aspect-ratio: 4 / 3"></div>
+<p class="rb-folio" style="margin-top: auto">5</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .7em">
+<div class="rb-head"><p class="rb-kicker">Chapter 04</p><h2 class="rb-h2">Little Notes</h2></div>
+<div class="rb-polaroid rb-feature" style="transform: rotate(-2deg)"><span class="rb-tape rb-pink" style="top: -.55em; left: 50%; margin-left: -2.2em; transform: rotate(-4deg)"></span><img class="rb-art" src="assets/images/37af027d57ad3d55e2fa67766c2c0760.jpg" alt="Digital illustration of a woman in a lilac dress reaching up to a crescent moon, surrounded by roses" style="aspect-ratio: 4 / 5"><span class="rb-cap">Reaching for the moon</span></div>
+<p class="rb-folio" style="margin-top: auto">6</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+</div>
+
+<!-- LEAF 4 -->
+<div class="rb-leaf rb-paper {{R.L.c4}}" style="z-index: {{R.L.z4}}; transition: {{R.L.t4}}">
+<div class="rb-face rb-front {{R.V.f4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .7em">
+<p class="rb-kicker">Chapter 04 · Little Notes</p>
+<p class="rb-sk-desc" style="margin: 0">Short personal reflections about selected artwork.</p>
+<div class="rb-scrap rb-lined" style="transform: rotate(.8deg); padding: .9em 1em 1em; margin-top: .4em"><span class="rb-tape rb-sage" style="top: -.5em; right: 1.2em; width: 3em; transform: rotate(5deg)"></span><p class="rb-hand" style="margin: 0 0 .45em; font-size: 1.35em; color: #8A4430">The inspiration behind it</p><p class="rb-inspo">We carry entire worlds within us, yet our eyes are always searching for more. Perhaps we spend so much time reaching for what we don’t have that we forget to appreciate everything we already hold. A little reminder of the universe within us, and our endless desire to reach beyond it.</p></div>
+<p class="rb-folio" style="margin-top: auto">7</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="justify-content: center; gap: 1.1em">
+<p class="rb-kicker">The end of Book 06</p>
+<h2 class="rb-h2" style="font-size: 2.3em">Next on the shelf…</h2>
+<button class="rb-scrap rb-kraft rb-nextbook" onClick="{{R.nextBook}}" aria-label="Open Book 07: The Next Chapter" style="transform: rotate(-1.5deg); margin-right: 2em">
+<span class="rb-tape rb-sage" style="top: -.5em; right: 1em; transform: rotate(8deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 07</p>
+<p style="margin: .25em 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.35em">The Next Chapter</p>
+<span class="rb-nb-go">Open this book <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19 M13 6 L19 12 L13 18"></path></svg></span>
+</button>
+<div class="rb-end-actions">
+<button class="rb-btn-text" onClick="{{R.restart}}">Read again</button>
+</div>
+<p class="rb-folio">8</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+</div>
+
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<button class="rb-corner rb-l {{R.foldCls}}" onClick="{{R.prev}}" aria-label="Turn back a page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.showNextCorner}}" hint-placeholder-val="{{ true }}">
+<button class="{{R.nextCornerCls}}" onClick="{{R.next}}" aria-label="Turn the page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="rb-tabs">
+<button class="rb-tab rb-t1 {{R.q3.t0}}" onClick="{{R.v0}}" aria-label="Opening page"><span>Begin</span></button>
+<button class="rb-tab rb-t2 {{R.q3.t1}}" onClick="{{R.v1}}" aria-label="Chapter 01: A Little Sketchbook"><span>Ch. 01</span></button>
+<button class="rb-tab rb-t3 {{R.q3.t2}}" onClick="{{R.v2}}" aria-label="Chapter 02: Digital Doodles"><span>Ch. 02</span></button>
+<button class="rb-tab rb-t4 {{R.q3.t3}}" onClick="{{R.v3}}" aria-label="Chapter 03: Color Outside the Lines"><span>Ch. 03</span></button>
+<button class="rb-tab rb-t5 {{R.q3.t5}}" onClick="{{R.v5}}" aria-label="Chapter 04: Little Notes"><span>Ch. 04</span></button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{R.bk7}}" hint-placeholder-val="{{ false }}">
+<div class="rb-wrap {{R.wrapCls}}">
+<div class="rb-d3 rb-back3d" style="background-color: #2B625E"></div>
+<div class="rb-d3 rb-spine3d" style="background-color: #285B58; color: #F7EEDF"><span>The Next Chapter</span></div>
+<div class="rb-d3 rb-foot3d" style="background-color: #285B58"><i></i></div>
+
+<div class="rb-book">
+<div class="rb-shadowR"></div>
+<div class="rb-shadowL" style="opacity: {{R.shL.o}}; transition: {{R.shL.t}}"></div>
+<div class="rb-board rb-cloth" style="background-color: #2F6A66">
+<div class="rb-endpaper rb-ep-r"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-r"></div></div>
+</div>
+<div class="rb-edgeR" style="width: {{R.eR.w}}"></div>
+<div class="rb-edgeL" style="width: {{R.eL.w}}; opacity: {{R.eL.o}}; transition: {{R.eL.t}}"></div>
+
+<!-- LEAF 0 -->
+<div class="rb-leaf rb-cover {{R.L.c0}}" style="z-index: {{R.L.z0}}; transition: {{R.L.t0}}">
+<div class="rb-face rb-front rb-cloth {{R.V.f0}}" style="background-color: #2F6A66; color: #F7EEDF">
+<div class="rb-grain"></div><div class="rb-cv-tex"></div><div class="rb-cv-hinge"></div><span class="mcw"><span class="mc mc-rb"><span class="mc-grain"></span><span class="mc-hinge"></span>
+<span class="mc-no">No. 07</span>
+<svg style="position: absolute; left: 50%; top: 21.7cqh; width: 53.1cqw; height: 31.2cqw; transform: translateX(-47%)" viewBox="0 0 200 110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M64 84 A36 36 0 0 1 136 84" stroke="#E8C982" stroke-width="1.1"></path>
+<g stroke="#E8C982" stroke-width=".9"><path d="M100 36 V28"></path><path d="M70 47 L64 41"></path><path d="M130 47 L136 41"></path><path d="M54 70 L46 67"></path><path d="M146 70 L154 67"></path></g>
+<path d="M30 84 H170" stroke="#F3E4CB" stroke-width="1.1"></path>
+<path d="M100 84 C100 72 100 64 100 54" stroke="#F3E4CB" stroke-width="1.2"></path>
+<path d="M100 66 C91 66 85 60 83 51 C92 51 98 57 100 66 Z" stroke="#F3E4CB" stroke-width="1.1" fill="#9CC7BE" fill-opacity=".6"></path>
+<path d="M100 60 C109 60 115 54 117 45 C108 45 102 51 100 60 Z" stroke="#F3E4CB" stroke-width="1.1" fill="#9CC7BE" fill-opacity=".6"></path>
+<path d="M60 92 H140 M82 100 H118" stroke="#F3E4CB" stroke-width=".6" opacity=".45"></path>
+</svg>
+<span style="position: absolute; bottom: 17.1cqh; left: 8.12cqw; right: 5cqw; display: flex; flex-direction: column; gap: 5cqw; align-items: center">
+<span class="mc-ttl">The Next<br>Chapter</span>
+<span class="mc-rl"></span>
+<span class="mc-tag">Still being<br>written</span>
+</span>
+<span class="mc-by">Sabina Aryal</span></span></span>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+<div class="rb-face rb-back rb-cloth {{R.V.b0}}" style="background-color: #2F6A66">
+<div class="rb-endpaper rb-ep-l"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-l"></div></div>
+<div class="rb-pg rb-rise" style="align-items: center; justify-content: center; gap: 1.2em">
+<div class="rb-scrap rb-kraft" style="width: 14.5em; transform: rotate(-1.2deg); text-align: center; padding: 1.2em 1.2em 1.3em">
+<span class="rb-tape rb-pink" style="top: -.5em; right: -.8em; transform: rotate(24deg)"></span>
+<p class="rb-kicker" style="color: #4A3B31">Book 07 of 07</p>
+<p style="margin: .3em 0 .4em; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.5em; line-height: 1.05">The Next Chapter</p>
+<p class="rb-hand" style="margin: 0; font-size: 1.1em; line-height: 1.15; color: #4A2A1E">The story doesn’t end here.</p>
+</div>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad0}}; animation-delay: {{R.L.dl0}}"></div>
+</div>
+</div>
+
+<!-- LEAF 1 -->
+<div class="rb-leaf rb-paper {{R.L.c1}}" style="z-index: {{R.L.z1}}; transition: {{R.L.t1}}">
+<div class="rb-face rb-front {{R.V.f1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .9em">
+<p class="rb-kicker">Opening page</p>
+<p class="rb-body" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.15em; line-height: 1.22">There are still ideas to explore, things to learn, and experiences waiting to happen.</p>
+<p class="rb-body">I’m always interested in meaningful collaborations, creative challenges, and opportunities to make digital experiences a little better.</p>
+<div class="rb-scrap rb-lined rb-torn rb-quote-note" style="transform: rotate(-1deg)"><span class="rb-tape rb-pink" style="top: -.5em; left: 1.2em; transform: rotate(-6deg)"></span><p>If something here caught your attention, I’d love to hear from you.</p></div>
+<p class="rb-folio" style="margin-top: auto">1</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b1}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<div class="rb-head"><p class="rb-kicker">Chapter 01</p><h2 class="rb-h2">Let’s Connect</h2></div>
+<div class="rb-connect"><div class="rb-scrap rb-cream rb-conn" style="transform: rotate(-1deg)"><span class="rb-tape rb-sage" style="top: -.5em; left: 1em; width: 2.8em; transform: rotate(-5deg)"></span><p class="rb-conn-q">Have a project in mind?</p><p class="rb-conn-a">I’d be happy to hear about it.</p></div><div class="rb-scrap rb-cream rb-conn" style="transform: rotate(1deg)"><span class="rb-tape rb-pink" style="top: -.5em; left: 1em; width: 2.8em; transform: rotate(-5deg)"></span><p class="rb-conn-q">Interested in working together?</p><p class="rb-conn-a">Let’s explore what we could create.</p></div><div class="rb-scrap rb-cream rb-conn" style="transform: rotate(-.6deg)"><span class="rb-tape rb-kraft" style="top: -.5em; left: 1em; width: 2.8em; transform: rotate(-5deg)"></span><p class="rb-conn-q">Just want to say hello?</p><p class="rb-conn-a">That’s welcome too.</p></div></div>
+<p class="rb-folio" style="margin-top: auto">2</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad1}}; animation-delay: {{R.L.dl1}}"></div>
+</div>
+</div>
+
+<!-- LEAF 2 -->
+<div class="rb-leaf rb-paper {{R.L.c2}}" style="z-index: {{R.L.z2}}; transition: {{R.L.t2}}">
+<div class="rb-face rb-front {{R.V.f2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<div class="rb-head"><p class="rb-kicker">Chapter 02</p><h2 class="rb-h2">Find Me Around</h2></div>
+<div class="rb-catalog" style="margin-top: .3em"><span class="rb-tape rb-sage" style="top: -.5em; right: 1.2em; transform: rotate(5deg)"></span><div class="rb-cat-head"><b>Contact card</b></div><dl style="margin: 0"><div class="rb-cat-row"><dt>Email</dt><dd><a class="rb-link" href="mailto:aryalsabina88@gmail.com">aryalsabina88@gmail.com</a></dd></div><div class="rb-cat-row"><dt>Contact</dt><dd><a class="rb-link" href="tel:+9779810094578">+977 9810094578</a></dd></div><div class="rb-cat-row"><dt>LinkedIn</dt><dd><a class="rb-link" href="https://www.linkedin.com/in/sabina-aryal" target="_blank" rel="noopener">linkedin.com/in/sabina-aryal</a></dd></div><div class="rb-cat-row"><dt>Instagram / Art</dt><dd><a class="rb-link" href="https://www.instagram.com/pasteltopixel/" target="_blank" rel="noopener">instagram.com/pasteltopixel</a></dd></div></dl></div>
+<p class="rb-folio" style="margin-top: auto">3</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b2}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .8em">
+<div class="rb-head"><p class="rb-kicker">Chapter 03</p><h2 class="rb-h2">A Copy of My Resume</h2></div>
+<div class="rb-resume" style="transform: rotate(-1.5deg)"><span class="rb-tape rb-kraft" style="top: -.55em; left: 50%; margin-left: -2.2em; transform: rotate(-3deg)"></span><img src="assets/images/f87ab993307318ff030026b2efa8aecc.png" alt="Preview of Sabina Aryal’s resume: education, experience and technical skills" style="display: block; width: 100%; aspect-ratio: 623 / 751; object-fit: cover; background: #fff"></div>
+<button class="rb-btn-sm" style="align-self: center; padding: 12px 20px; font-size: 16px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 V15 M7 10.5 L12 15.5 L17 10.5 M5 20 H19"></path></svg>Download Resume</button>
+<p class="rb-folio" style="margin-top: auto">4</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad2}}; animation-delay: {{R.L.dl2}}"></div>
+</div>
+</div>
+
+<!-- LEAF 3 -->
+<div class="rb-leaf rb-paper {{R.L.c3}}" style="z-index: {{R.L.z3}}; transition: {{R.L.t3}}">
+<div class="rb-face rb-front {{R.V.f3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="gap: .9em">
+<div class="rb-head"><p class="rb-kicker">Chapter 04</p><h2 class="rb-h2">One Last Note</h2></div>
+<div class="rb-scrap rb-lined rb-letter" style="transform: rotate(.8deg)"><span class="rb-tape rb-pink" style="top: -.5em; left: 44%; transform: rotate(-3deg)"></span><p>Thank you for taking the time to explore my little library.</p><p>I hope you found something interesting among these pages.</p><p class="rb-letter-end">Until the next chapter!</p><p class="rb-sign" style="margin-top: .1em">Sabina</p></div>
+<p class="rb-folio" style="margin-top: auto">5</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b3}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-pg rb-rise" style="justify-content: center; align-items: center; text-align: center; gap: 1.1em">
+<svg class="rb-doodle" viewBox="0 0 120 40" aria-hidden="true" fill="none" stroke="#8A4430" stroke-width="1.3" stroke-linecap="round"><path d="M4 26 C 18 6, 30 36, 46 18 S 74 6, 88 24 S 108 34, 116 14"></path><circle cx="116" cy="14" r="2.2" fill="#D7A9A1" stroke="none"></circle></svg>
+<p class="rb-kicker">The end of Book 07</p>
+<div class="rb-end-actions" style="justify-content: center">
+<button class="rb-btn-text" onClick="{{R.restart}}">Read again</button>
+</div>
+<p class="rb-folio" style="margin-top: auto; align-self: stretch">6</p>
+</div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad3}}; animation-delay: {{R.L.dl3}}"></div>
+</div>
+</div>
+
+<!-- LEAF 4 -->
+<div class="rb-leaf rb-paper {{R.L.c4}}" style="z-index: {{R.L.z4}}; transition: {{R.L.t4}}">
+<div class="rb-face rb-front {{R.V.f4}}" style="background-color: {{R.paper}}">
+<div class="rb-endpaper rb-ep-r"><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" fill="url(#rb-sprigs)"></rect></svg><div class="rb-ep-shade-r"></div></div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+<div class="rb-face rb-back {{R.V.b4}}" style="background-color: {{R.paper}}">
+<div class="rb-grain"></div>
+<div class="rb-shade" style="animation-duration: {{R.L.ad4}}; animation-delay: {{R.L.dl4}}"></div>
+</div>
+</div>
+
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<button class="rb-corner rb-l {{R.foldCls}}" onClick="{{R.prev}}" aria-label="Turn back a page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.showNextCorner}}" hint-placeholder-val="{{ true }}">
+<button class="{{R.nextCornerCls}}" onClick="{{R.next}}" aria-label="Turn the page"><span class="rb-curl" aria-hidden="true"></span></button>
+</sc-if>
+<sc-if value="{{R.isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="rb-tabs">
+<button class="rb-tab rb-t1 {{R.q3.t0}}" onClick="{{R.v0}}" aria-label="Opening page"><span>Begin</span></button>
+<button class="rb-tab rb-t2 {{R.q3.t1}}" onClick="{{R.v1}}" aria-label="Chapter 01: Let’s Connect"><span>Ch. 01</span></button>
+<button class="rb-tab rb-t3 {{R.q3.t2}}" onClick="{{R.v2}}" aria-label="Chapter 02: Find Me Around"><span>Ch. 02</span></button>
+<button class="rb-tab rb-t4 {{R.q3.t3}}" onClick="{{R.v3}}" aria-label="Chapter 03: A Copy of My Resume"><span>Ch. 03</span></button>
+<button class="rb-tab rb-t5 {{R.q3.t4}}" onClick="{{R.v4}}" aria-label="Chapter 04: One Last Note"><span>Ch. 04</span></button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+<nav class="rb-controls" aria-label="Page navigation">
+<div class="rb-ctl-row">
+<button class="rb-ctl" onClick="{{R.prev}}" disabled="{{R.atStart}}" aria-label="Previous page"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF6EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"></path></svg></button>
+<div class="rb-dots">
+<sc-for list="{{R.dots}}" as="d" hint-placeholder-count="5">
+<button class="{{d.cls}}" onClick="{{d.go}}" aria-label="{{d.aria}}"><span></span></button>
+</sc-for>
+</div>
+<button class="rb-ctl" onClick="{{R.next}}" disabled="{{R.atEnd}}" aria-label="Next page"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF6EC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L16 12 L9 19"></path></svg></button>
+</div>
+<p class="rb-status" aria-live="polite">{{R.label}}</p>
+</nav>
+<sc-if value="{{R.projOpen}}" hint-placeholder-val="{{ false }}">
+<div class="rb-pd" role="dialog" aria-modal="true" aria-label="{{R.P.name}}: project details">
+<div class="rb-pd-grain"></div>
+<header class="rb-pd-top">
+<button class="rb-backlink" onClick="{{R.pjClose}}" style="padding: 12px 20px; font-size: 16px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 L8 12 L15 19"></path></svg>Back to the book</button>
+<sc-if value="{{R.P.url}}" hint-placeholder-val="{{ false }}"><a class="rb-pd-live" href="{{R.P.url}}" target="_blank" rel="noopener noreferrer">Visit live website<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 L17 7 M9 7 H17 V15"></path></svg></a></sc-if>
+</header>
+<main class="rb-pd-main">
+<section class="rb-pd-intro">
+<div class="rb-pd-hero {{R.P.frame}}">
+<span class="rb-tape rb-pink" style="top: -.6em; left: 46%; transform: rotate(-3deg)"></span>
+<sc-if value="{{R.P.img}}" hint-placeholder-val="{{ false }}"><img class="rb-pd-img" src="{{R.P.img}}" alt="{{R.P.imgAlt}}"></sc-if><sc-if value="{{R.P.noImg}}" hint-placeholder-val="{{ true }}"><div class="rb-pd-device"><div class="rb-bar"><i></i><i></i><i></i></div><div class="rb-mock" style="aspect-ratio: {{R.P.ratio}}"><span>{{R.P.hero}}</span></div></div></sc-if>
+</div>
+<div class="rb-pd-text">
+<p class="rb-kicker">{{R.P.kicker}}</p>
+<h1 class="rb-pd-h1">{{R.P.name}}</h1>
+<p class="rb-pd-lede">{{R.P.desc}}</p>
+<dl class="rb-pd-meta">
+<div><dt>My role</dt><dd>{{R.P.role}}</dd></div>
+<div><dt>Team</dt><dd>{{R.P.team}}</dd></div>
+<div><dt>Tools</dt><dd>{{R.P.tools}}</dd></div>
+</dl>
+</div>
+</section>
+<section class="rb-pd-notes">
+<div class="rb-pd-note"><p class="rb-pd-n">01</p><h2>Overview</h2><p>{{R.P.overview}}</p></div>
+<div class="rb-pd-note"><p class="rb-pd-n">02</p><h2>The challenge</h2><p>{{R.P.challenge}}</p></div>
+<div class="rb-pd-note"><p class="rb-pd-n">03</p><h2>{{R.P.processTitle}}</h2><p>{{R.P.process}}</p></div>
+<div class="rb-pd-note"><p class="rb-pd-n">04</p><h2>Outcome</h2><p>{{R.P.outcome}}</p></div>
+</section>
+<section class="rb-pd-gallery" aria-label="More screens">
+<div class="rb-pd-shot" style="transform: rotate(-1.5deg)"><sc-if value="{{R.P.g1}}" hint-placeholder-val="{{ false }}"><button class="rb-pd-shot-link" onClick="{{R.zoom1}}" aria-label="View full screenshot: {{R.P.g1alt}}"><img class="rb-pd-shot-img" src="{{R.P.g1}}" alt="{{R.P.g1alt}}"><span class="rb-pd-zoom">View full screen</span></button></sc-if><sc-if value="{{R.P.g1none}}" hint-placeholder-val="{{ true }}"><div class="rb-mock" style="aspect-ratio: 4 / 3"><span>[Screen 1]</span></div></sc-if></div>
+<div class="rb-pd-shot" style="transform: rotate(1deg); margin-top: 14px"><sc-if value="{{R.P.g2}}" hint-placeholder-val="{{ false }}"><button class="rb-pd-shot-link" onClick="{{R.zoom2}}" aria-label="View full screenshot: {{R.P.g2alt}}"><img class="rb-pd-shot-img" src="{{R.P.g2}}" alt="{{R.P.g2alt}}"><span class="rb-pd-zoom">View full screen</span></button></sc-if><sc-if value="{{R.P.g2none}}" hint-placeholder-val="{{ true }}"><div class="rb-mock" style="aspect-ratio: 4 / 3"><span>[Screen 2]</span></div></sc-if></div>
+<div class="rb-pd-shot" style="transform: rotate(-.6deg)"><sc-if value="{{R.P.g3}}" hint-placeholder-val="{{ false }}"><button class="rb-pd-shot-link" onClick="{{R.zoom3}}" aria-label="View full screenshot: {{R.P.g3alt}}"><img class="rb-pd-shot-img" src="{{R.P.g3}}" alt="{{R.P.g3alt}}"><span class="rb-pd-zoom">View full screen</span></button></sc-if><sc-if value="{{R.P.g3none}}" hint-placeholder-val="{{ true }}"><div class="rb-mock" style="aspect-ratio: 4 / 3"><span>[Screen 3]</span></div></sc-if></div>
+</section>
+<nav class="rb-pd-pager" aria-label="Other projects">
+<button class="rb-btn-text" onClick="{{R.pjPrev}}">← {{R.P.prevName}}</button>
+<button class="rb-btn-text" onClick="{{R.pjNext}}">{{R.P.nextName}} →</button>
+</nav>
+</main>
+</div>
+</sc-if>
+<sc-if value="{{R.zoomOpen}}" hint-placeholder-val="{{ false }}"><div class="rb-lb" role="dialog" aria-modal="true" aria-label="Full screenshot" onClick="{{R.zoomClose}}"><button class="rb-lb-x" onClick="{{R.zoomClose}}" aria-label="Close full screenshot"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></button><div class="rb-lb-scroll"><img class="rb-lb-img" src="{{R.P.zoomSrc}}" alt="{{R.P.zoomAlt}}"></div></div></sc-if>
+<sc-if value="{{R.newsOpen}}" hint-placeholder-val="{{ false }}"><div class="rb-lb" role="dialog" aria-modal="true" aria-label="Full dashboard" onClick="{{R.newsClose}}"><button class="rb-lb-x" onClick="{{R.newsClose}}" aria-label="Close full dashboard"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></button><div class="rb-lb-scroll"><img class="rb-lb-img" src="{{R.N.zoomSrc}}" alt="{{R.N.zoomAlt}}"></div></div></sc-if>
+
+</div>
+</sc-if>
+</div>
+</template>
+
+<script src="js/template.js"></script>
+<script src="js/library.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
